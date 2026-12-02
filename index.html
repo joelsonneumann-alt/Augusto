@@ -1,955 +1,130 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f4c81" />
-  <title>AUGUSTO — NEUMANN AI</title>
-  <style>
-    :root {
-      --bg-royal: #0f4c81;
-      --bg-deep: #091526;
-      --card-bg: #10223b;
-      --card-border: #1e3a5f;
-      --orange: #f58220;
-      --orange-soft: rgba(245, 130, 32, 0.16);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --green: #10b981;
-      --red: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background: linear-gradient(180deg, var(--bg-royal) 0%, var(--bg-deep) 28%, var(--bg-deep) 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 14px 14px 36px;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-    .nav-radio { display: none; }
-    .screen { display: none; }
-    #nav-home:checked ~ #screen-home { display: block; }
-    #nav-atendimento:checked ~ #screen-atendimento { display: block; }
-    #nav-orcamento:checked ~ #screen-orcamento { display: block; }
-    #nav-os:checked ~ #screen-os { display: block; }
-    #nav-cerebro:checked ~ #screen-cerebro { display: block; }
-    #nav-clientes:checked ~ #screen-clientes { display: block; }
-    #nav-config:checked ~ #screen-config { display: block; }
-
-    #nav-home:checked ~ .top-actions .btn-back { visibility: hidden; }
-    #nav-atendimento:checked ~ .top-actions .btn-back,
-    #nav-orcamento:checked ~ .top-actions .btn-back,
-    #nav-os:checked ~ .top-actions .btn-back,
-    #nav-cerebro:checked ~ .top-actions .btn-back,
-    #nav-clientes:checked ~ .top-actions .btn-back,
-    #nav-config:checked ~ .top-actions .btn-back { visibility: visible; }
-
-    header { text-align: center; padding: 6px 0 14px; }
-    header h1 { font-size: 1.25rem; letter-spacing: 0.6px; font-weight: 800; }
-    header p { font-size: 0.78rem; color: #dbeafe; margin-top: 2px; }
-    .top-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .btn-back, .btn-key {
-      display: inline-block;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      cursor: pointer;
-    }
-    .btn-back {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.28);
-      color: #fff;
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-    .btn-key {
-      background: rgba(16, 34, 59, 0.92);
-      border: 1px solid var(--orange);
-      color: #fed7aa;
-      padding: 8px 11px;
-      border-radius: 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-    .voice-bar {
-      display: flex;
-      align-items: center;
-      background: var(--card-bg);
-      border: 1.5px solid var(--orange);
-      border-radius: 14px;
-      padding: 6px 8px 6px 12px;
-      gap: 8px;
-      margin-bottom: 12px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
-    }
-    .voice-bar input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      font-size: 0.92rem;
-      outline: none;
-    }
-    .voice-bar input::placeholder { color: var(--text-muted); }
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .btn-mic { background: var(--orange); color: #fff; }
-    .btn-mic.listening { background: var(--red); animation: pulse 1s infinite; }
-    .btn-send { background: #1d4ed8; color: #fff; }
-    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
-
-    .summary-strip {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-    .summary-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #93c5fd;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-    .summary-item {
-      background: rgba(9, 21, 38, 0.65);
-      padding: 8px 4px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-    .summary-item strong { display: block; font-size: 1.15rem; color: var(--orange); }
-    .summary-item span { font-size: 0.7rem; color: var(--text-muted); }
-
-    .nav-card {
-      display: flex;
-      align-items: center;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 10px;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .nav-badge {
-      width: 54px;
-      align-self: stretch;
-      background: var(--orange);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      flex-shrink: 0;
-    }
-    .nav-content { flex: 1; padding: 13px 12px; }
-    .nav-content h3 { font-size: 0.96rem; font-weight: 700; }
-    .nav-content p { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
-    .nav-right {
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--orange);
-      font-weight: 800;
-      font-size: 1.1rem;
-    }
-
-    .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2px; }
-    .mini-card {
-      display: block;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-left: 5px solid var(--orange);
-      border-radius: 14px;
-      padding: 12px;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .mini-card h4 { font-size: 0.88rem; margin-top: 6px; }
-    .mini-card p { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
-
-    .panel {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 12px;
-    }
-    .panel h2 { font-size: 1rem; margin-bottom: 8px; color: #f8fafc; }
-    .panel label { display: block; font-size: 0.76rem; color: #93c5fd; margin: 8px 0 4px; font-weight: 600; }
-    .panel input, .panel textarea, .panel select {
-      width: 100%;
-      background: #091526;
-      border: 1px solid #274973;
-      color: #fff;
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 0.86rem;
-    }
-    .panel textarea { min-height: 78px; resize: vertical; }
-    .btn-primary {
-      width: 100%;
-      background: var(--orange);
-      color: #fff;
-      border: none;
-      border-radius: 11px;
-      padding: 11px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-    .btn-secondary {
-      background: #1e3a5f;
-      color: #e2e8f0;
-      border: 1px solid #3b669c;
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip {
-      background: var(--orange-soft);
-      border: 1px solid rgba(245,130,32,0.45);
-      color: #fed7aa;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-    .list-item {
-      background: #091526;
-      border: 1px solid #1e3a5f;
-      border-radius: 11px;
-      padding: 10px;
-      margin-top: 8px;
-      font-size: 0.82rem;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--orange-soft);
-      color: #fdba74;
-      border: 1px solid rgba(245,130,32,0.4);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-    .confirm-box {
-      background: #0b2239;
-      border: 1.5px solid var(--orange);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      display: none;
-    }
-    .confirm-box.show { display: block; }
-    .confirm-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .confirm-actions button { flex: 1; padding: 9px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; }
-    .btn-ok { background: var(--green); color: #fff; }
-    .btn-cancel { background: #334155; color: #fff; }
-    .ai-output {
-      white-space: pre-wrap;
-      background: #091526;
-      border: 1px solid #274973;
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 0.83rem;
-      line-height: 1.42;
-      margin-top: 10px;
-      color: #e2e8f0;
-    }
-    .backup-status {
-      font-size: 0.75rem;
-      color: #93c5fd;
-      margin-top: 6px;
-      line-height: 1.35;
-    }
-    footer { text-align: center; font-size: 0.72rem; color: var(--text-muted); margin-top: 16px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091526">
+<title>Augusto V5 — Neumann AI</title>
+<style>
+:root{--bg:#081321;--panel:#10233b;--panel2:#0b1a2d;--line:#244466;--orange:#f58220;--blue:#2463a6;--text:#f8fafc;--muted:#9db0c7;--green:#10b981;--red:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#104b7b 0,#081321 260px);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.app{max-width:900px;margin:auto;padding:14px 14px 40px}.header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 16px}.brand h1{font-size:1.18rem;margin:0;letter-spacing:.5px}.brand p{font-size:.76rem;color:#d4e5f7;margin:4px 0 0}.status{font-size:.72rem;border:1px solid #46749e;border-radius:99px;padding:6px 9px;color:#cde5ff;white-space:nowrap}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;scrollbar-width:thin}nav button{flex:0 0 auto;background:#102944;border:1px solid var(--line);color:#dcecff;border-radius:10px;padding:9px 12px;font-weight:650}
+nav button.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.screen{display:none}.screen.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px}.metric strong{display:block;font-size:1.35rem;color:var(--orange)}.metric span{font-size:.72rem;color:var(--muted)}.metric small{display:block;color:var(--muted);font-size:.68rem;margin-top:5px}
+h2{font-size:1rem;margin:0 0 10px}h3{font-size:.9rem;margin:0 0 8px}.muted,.hint{color:var(--muted);font-size:.78rem;line-height:1.45}.field{margin:9px 0}.field label{display:block;font-size:.76rem;color:#a9c9ed;margin-bottom:5px;font-weight:650}
+input,textarea,select{width:100%;background:var(--panel2);border:1px solid #315579;color:#fff;border-radius:10px;padding:11px;font:inherit;font-size:.88rem;outline:none}textarea{min-height:82px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--orange)}
+button{cursor:pointer}.btn{border:0;border-radius:10px;padding:10px 13px;font-weight:700;background:var(--orange);color:#fff}.btn.secondary{background:#1d4268;border:1px solid #3b6794}.btn.danger{background:#7f1d1d}.btn.good{background:#087b58}.btn.small{padding:7px 9px;font-size:.76rem}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions .btn{flex:1}
+.list{display:grid;gap:8px}.item{background:#09192b;border:1px solid #244466;border-radius:11px;padding:11px;font-size:.83rem;overflow-wrap:anywhere}.item strong{color:#fff}.item .sub{color:var(--muted);font-size:.74rem;margin-top:5px;white-space:pre-wrap}.tag{display:inline-block;border:1px solid #a85a1c;color:#ffd0a5;background:#572b12;padding:3px 7px;border-radius:99px;font-size:.68rem;margin-top:6px}
+.chatlog{height:270px;overflow:auto;background:#081321;border:1px solid var(--line);border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:8px}.bubble{max-width:94%;padding:9px 11px;border-radius:11px;white-space:pre-wrap;font-size:.84rem;line-height:1.45}.bubble.user{align-self:flex-end;background:#174a7b}.bubble.ai{align-self:flex-start;background:#172b43;border:1px solid #2a4b6c}.confirm{border:1px solid var(--orange);background:#38230f;border-radius:12px;padding:12px;margin:10px 0;display:none}.confirm.show{display:block}.confirm p{font-size:.84rem;white-space:pre-wrap}.notice{padding:10px;border-radius:10px;background:#102c45;border:1px solid #2a5c85;color:#d6eaff;font-size:.76rem;line-height:1.45;margin:9px 0}.notice.warn{background:#3a2913;border-color:#8b5a1c;color:#ffe0b3}.empty{color:var(--muted);font-size:.78rem;padding:10px 2px}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.footer{text-align:center;color:#7890aa;font-size:.7rem;margin-top:22px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:10px 8px}.metric strong{font-size:1.1rem}.two{grid-template-columns:1fr}.header{align-items:flex-start}}
+</style>
 </head>
 <body>
-
-  <input type="radio" name="screen_nav" id="nav-home" class="nav-radio" checked />
-  <input type="radio" name="screen_nav" id="nav-atendimento" class="nav-radio" />
-  <input type="radio" name="screen_nav" id="nav-orcamento" class="nav-radio" />
-  <input type="radio" name="screen_nav" id="nav-os" class="nav-radio" />
-  <input type="radio" name="screen_nav" id="nav-cerebro" class="nav-radio" />
-  <input type="radio" name="screen_nav" id="nav-clientes" class="nav-radio" />
-  <input type="radio" name="screen_nav" id="nav-config" class="nav-radio" />
-
-  <header>
-    <h1>AUGUSTO — NEUMANN AI</h1>
-    <p>Assistente Executivo Virtual • Neumann Renovadora de Veículos</p>
-  </header>
-
-  <div class="top-actions">
-    <label for="nav-home" class="btn-back" onclick="openScreen('home')">← Início</label>
-    <label for="nav-config" class="btn-key" onclick="openScreen('config')">🔑 Chave Gemini</label>
-  </div>
-
-  <div class="voice-bar">
-    <input id="globalInput" type="text" placeholder="Fale ou digite o que precisa fazer..." />
-    <button class="icon-btn btn-mic" id="micBtn" title="Falar" onclick="toggleVoice()">🎙️</button>
-    <button class="icon-btn btn-send" title="Enviar" onclick="handleCommand()">➤</button>
-  </div>
-
-  <div class="confirm-box" id="confirmBox">
-    <div style="font-size:0.8rem;font-weight:700;color:#fdba74;">⚠️ CONFIRMAR AÇÃO DO AUGUSTO</div>
-    <div id="confirmText" style="font-size:0.84rem;margin-top:6px;line-height:1.4;"></div>
-    <div class="confirm-actions">
-      <button class="btn-ok" onclick="confirmPendingAction()">Confirmar</button>
-      <button class="btn-cancel" onclick="cancelPendingAction()">Corrigir / Cancelar</button>
-    </div>
-  </div>
-
-  <!-- TELA INICIAL -->
-  <section id="screen-home" class="screen">
-    <div class="summary-strip">
-      <div class="summary-title">
-        <span>Resumo da Oficina</span>
-        <span id="caixaResumoTopo" style="color:#fdba74;">Saldo: R$ 0,00</span>
-      </div>
-      <div class="summary-grid">
-        <div class="summary-item"><strong id="cntAtend">0</strong><span>Atendimentos</span></div>
-        <div class="summary-item"><strong id="cntOrc">0</strong><span>Orçamentos</span></div>
-        <div class="summary-item"><strong id="cntOS">0</strong><span>OS Ativas</span></div>
-      </div>
-    </div>
-
-    <label for="nav-atendimento" class="nav-card" onclick="openScreen('atendimento')">
-      <div class="nav-badge">💬</div>
-      <div class="nav-content">
-        <h3>1. Atendimento & WhatsApp</h3>
-        <p>Triagem de mensagens, pedidos de foto e rascunhos cordiais</p>
-      </div>
-      <div class="nav-right"><span id="badgeAtend">0</span> <span>»</span></div>
-    </label>
-
-    <label for="nav-orcamento" class="nav-card" onclick="openScreen('orcamento')">
-      <div class="nav-badge">🔧</div>
-      <div class="nav-content">
-        <h3>2. Orçamento & Peças</h3>
-        <p>Separação de peças e mão de obra, aguardando aprovação</p>
-      </div>
-      <div class="nav-right"><span id="badgeOrc">0</span> <span>»</span></div>
-    </label>
-
-    <label for="nav-os" class="nav-card" onclick="openScreen('os')">
-      <div class="nav-badge">📋</div>
-      <div class="nav-content">
-        <h3>3. Ordens de Serviço / OS</h3>
-        <p>Spotter Cyborg, preparação, pintura e entrega</p>
-      </div>
-      <div class="nav-right"><span id="badgeOS">0</span> <span>»</span></div>
-    </label>
-
-    <div class="bottom-grid">
-      <label for="nav-cerebro" class="mini-card" onclick="openScreen('cerebro')">
-        <div style="font-size:1.25rem;">🧠</div>
-        <h4>Cérebro Augusto</h4>
-        <p>Comandos, caixa semanal e marketing</p>
-      </label>
-      <label for="nav-clientes" class="mini-card" onclick="openScreen('clientes')">
-        <div style="font-size:1.25rem;">👥</div>
-        <h4>Clientes & Caixa</h4>
-        <p>Cadastros, fornecedores e acerto</p>
-      </label>
-    </div>
-  </section>
-
-  <!-- TELA 1: ATENDIMENTO -->
-  <section id="screen-atendimento" class="screen">
-    <div class="panel">
-      <h2>💬 1. Atendimento & WhatsApp</h2>
-      <label>Cole a mensagem recebida do cliente</label>
-      <textarea id="msgCliente" placeholder="Ex.: Oi, bati a lateral do Corsa, quanto fica para arrumar?"></textarea>
-      <button class="btn-primary" onclick="gerarRespostaAtendimento()">Preparar Triagem e Resposta</button>
-      <div id="respAtendimento" class="ai-output" style="display:none;"></div>
-    </div>
-    <div class="panel">
-      <h2>Histórico de Atendimentos</h2>
-      <div id="listaAtendimentos"></div>
-    </div>
-  </section>
-
-  <!-- TELA 2: ORÇAMENTO -->
-  <section id="screen-orcamento" class="screen">
-    <div class="panel">
-      <h2>🔧 2. Orçamento & Peças (Aguardando Aprovação)</h2>
-      <label>Cliente e Veículo</label>
-      <input id="orcVeiculo" placeholder="Ex.: Carlos — Corsa Vermelho 2012" />
-      <label>Peças / Insumos (separados)</label>
-      <textarea id="orcPecas" placeholder="Ex.: Para-lama dianteiro esquerdo, tinta poliéster, verniz"></textarea>
-      <label>Serviços / Mão de Obra (Funilaria, Spotter Cyborg, Pintura)</label>
-      <textarea id="orcServicos" placeholder="Ex.: Desamassamento com Spotter Cyborg, preparação e pintura"></textarea>
-      <button class="btn-primary" onclick="salvarOrcamento()">Salvar Rascunho de Orçamento</button>
-      <button class="btn-secondary" onclick="revisarOrcamentoIA()">Revisar com Augusto (IA)</button>
-      <div id="respOrcamento" class="ai-output" style="display:none;"></div>
-    </div>
-    <div class="panel">
-      <h2>Orçamentos Registrados</h2>
-      <div id="listaOrcamentos"></div>
-    </div>
-  </section>
-
-  <!-- TELA 3: ORDENS DE SERVIÇO -->
-  <section id="screen-os" class="screen">
-    <div class="panel">
-      <h2>📋 3. Ordens de Serviço (OS)</h2>
-      <label>Cliente e Veículo</label>
-      <input id="osVeiculo" placeholder="Ex.: Fusca Branco — João" />
-      <label>Etapa Atual na Oficina</label>
-      <select id="osEtapa">
-        <option value="Triagem / Orçamento">Triagem / Orçamento</option>
-        <option value="Funilaria / Spotter Cyborg">Funilaria / Spotter Cyborg</option>
-        <option value="Preparação">Preparação</option>
-        <option value="Pintura">Pintura</option>
-        <option value="Polimento / Pronto">Polimento / Pronto</option>
-      </select>
-      <button class="btn-primary" onclick="salvarOS()">Adicionar / Atualizar OS</button>
-    </div>
-    <div class="panel">
-      <h2>Veículos na Oficina</h2>
-      <div id="listaOS"></div>
-    </div>
-  </section>
-
-  <!-- TELA 4: CÉREBRO AUGUSTO -->
-  <section id="screen-cerebro" class="screen">
-    <div class="panel">
-      <h2>🧠 Cérebro Augusto — Central de Comandos</h2>
-      <p style="font-size:0.78rem;color:#94a3b8;">Autonomia supervisionada ativa: nunca inventa preços ou prazos e pede aprovação antes de alterar dados.</p>
-      <div class="chip-row">
-        <span class="chip" onclick="usarExemplo('Cadastra cliente Marcos Silva, telefone 42 99911-2233, Corsa vermelho 2012')">+ Cadastrar cliente por frase</span>
-        <span class="chip" onclick="usarExemplo('Altera telefone do Marcos Silva para 42 98877-6655')">✎ Alterar telefone</span>
-        <span class="chip" onclick="usarExemplo('Entrada Corsa vermelho 2500.90 no Caixa por Joelson')">💰 Lançar entrada</span>
-        <span class="chip" onclick="usarExemplo('Saída Gasto Casarão 35.00 no Caixa por Joelson')">🧾 Lançar nota/gasto</span>
-      </div>
-      <div id="respCerebro" class="ai-output" style="display:none;"></div>
-    </div>
-  </section>
-
-  <!-- TELA 5: CLIENTES, FORNECEDORES & CAIXA SEMANAL -->
-  <section id="screen-clientes" class="screen">
-    <div class="panel">
-      <h2>💰 Caixa Semanal (Joelson, Roseli e André)</h2>
-      <label>Tipo</label>
-      <select id="cxTipo">
-        <option value="entrada">Entrada (Serviço)</option>
-        <option value="saida">Saída / Nota de Gasto</option>
-      </select>
-      <label>Descrição / Veículo / Nota</label>
-      <input id="cxDesc" placeholder="Ex.: Corsa vermelho / Gasto Casarão" />
-      <label>Valor (R$)</label>
-      <input id="cxValor" type="number" step="0.01" placeholder="Ex.: 2500.90" />
-      <label>Quem lançou</label>
-      <select id="cxQuem">
-        <option value="Joelson">Joelson</option>
-        <option value="Roseli">Roseli</option>
-        <option value="André">André</option>
-      </select>
-      <label>Onde ficou o dinheiro / Quem pagou</label>
-      <select id="cxCustodia">
-        <option value="Caixa">Caixa</option>
-        <option value="Joelson">Com Joelson</option>
-        <option value="Roseli">Com Roseli</option>
-        <option value="André">Com André</option>
-      </select>
-      <button class="btn-primary" onclick="lancarCaixaManual()">Registrar no Caixa</button>
-      <button class="btn-secondary" onclick="copiarResumoSemana()">📋 Copiar Fechamento da Semana</button>
-      <div id="resumoCaixaDetalhe" class="ai-output"></div>
-      <div id="listaCaixa"></div>
-    </div>
-
-    <div class="panel">
-      <h2>👥 Clientes, Veículos & Fornecedores</h2>
-      <label>Categoria</label>
-      <select id="cliTipo">
-        <option value="Cliente">Cliente</option>
-        <option value="Fornecedor">Fornecedor</option>
-      </select>
-      <label>Nome</label>
-      <input id="cliNome" placeholder="Ex.: Marcos Silva" />
-      <label>Telefone / WhatsApp</label>
-      <input id="cliTel" placeholder="Ex.: 42 99911-2233" />
-      <label>Veículo / Endereço / Observação</label>
-      <input id="cliInfo" placeholder="Ex.: Corsa Vermelho 2012 — Centro" />
-      <button class="btn-primary" onclick="salvarContatoManual()">Salvar Contato</button>
-      <div id="listaContatos"></div>
-    </div>
-  </section>
-
-  <!-- TELA CONFIG CHAVE GEMINI & CÓPIA DE DADOS -->
-  <section id="screen-config" class="screen">
-    <div class="panel">
-      <h2>🔑 Configuração da Chave Gemini</h2>
-      <p style="font-size:0.78rem;color:#94a3b8;line-height:1.4;">Cole sua chave do Google AI Studio para ativar as respostas com IA.</p>
-      <label>API Key do Gemini</label>
-      <input id="apiKeyInput" type="password" placeholder="AIza..." />
-      <button class="btn-primary" onclick="salvarApiKey()">Salvar Chave</button>
-    </div>
-
-    <div class="panel">
-      <h2>💾 Backup Local (Evita Perda no content://)</h2>
-      <p style="font-size:0.78rem;color:#94a3b8;line-height:1.4;">Como o modo <code>content://</code> pode limpar dados ao fechar o Chrome, use os botões abaixo para copiar seus dados gravados ou restaurar quando abrir de novo.</p>
-      <button class="btn-secondary" onclick="copiarBackupJSON()">📋 Copiar Dados Gravados (JSON)</button>
-      <label>Colar backup salvo para restaurar</label>
-      <textarea id="backupInput" placeholder="Cole aqui o JSON copiado anteriormente..."></textarea>
-      <button class="btn-primary" onclick="restaurarBackupJSON()">Restaurar Dados</button>
-      <div id="backupStatus" class="backup-status"></div>
-    </div>
-  </section>
-
-  <footer>
-    Desenvolvido para Neumann Renovadora de Veículos<br/>
-    Versão v4 • Histórico com Voltar + Backup local
-  </footer>
-
-  <script>
-    const SYSTEM_PROMPT = `Você é Augusto, Assistente Executivo Virtual da NEUMANN AI, representando a Neumann Renovadora de Veículos (funilaria automotiva, recuperação de lataria, desamassamento com Spotter Cyborg, preparação de superfícies, pintura automotiva e renovação estética).
-Idioma: Português brasileiro. Tom: profissional, cordial, natural e objetivo. Nunca se passe por humano e não mencione o nome pessoal de Joelson ao cliente.
-Regras: NUNCA invente preços, custos ou prazos. Separe sempre PEÇAS/INSUMOS e SERVIÇOS (MÃO DE OBRA). Marque orçamentos como "Aguardando aprovação" e indique quando exige avaliação técnica presencial.`;
-
-    const VALID_SCREENS = ['home', 'atendimento', 'orcamento', 'os', 'cerebro', 'clientes', 'config'];
-    let memoryStore = {};
-    let state = { atendimentos: [], orcamentos: [], os: [], contatos: [], caixa: [] };
-    let pendingAction = null;
-    let recognition = null;
-    let isListening = false;
-
-    function readStorage(key) {
-      try {
-        const val = window.localStorage.getItem(key);
-        return val !== null ? val : (memoryStore[key] || null);
-      } catch (e) {
-        return memoryStore[key] || null;
-      }
-    }
-
-    function writeStorage(key, val) {
-      memoryStore[key] = val;
-      try {
-        window.localStorage.setItem(key, val);
-      } catch (e) {}
-    }
-
-    function loadInitialState() {
-      try {
-        const raw = readStorage('augusto_neumann_v1');
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = Object.assign({ atendimentos: [], orcamentos: [], os: [], contatos: [], caixa: [] }, parsed);
-        }
-      } catch (e) {}
-    }
-
-    function saveState() {
-      writeStorage('augusto_neumann_v1', JSON.stringify(state));
-      renderAll();
-    }
-
-    function applyScreenFromName(name) {
-      const targetName = VALID_SCREENS.indexOf(name) >= 0 ? name : 'home';
-      const radio = document.getElementById('nav-' + targetName);
-      if (radio) radio.checked = true;
-      if (targetName === 'config') {
-        const inp = document.getElementById('apiKeyInput');
-        if (inp) inp.value = readStorage('augusto_gemini_key') || '';
-        const st = document.getElementById('backupStatus');
-        if (st) {
-          st.textContent = `Itens salvos na sessão: ${state.os.length} OS • ${state.orcamentos.length} Orçamentos • ${state.atendimentos.length} Atendimentos • ${state.caixa.length} Lançamentos de Caixa • ${state.contatos.length} Contatos.`;
-        }
-      }
-      renderAll();
-    }
-
-    function openScreen(name, pushHash) {
-      const targetName = VALID_SCREENS.indexOf(name) >= 0 ? name : 'home';
-      applyScreenFromName(targetName);
-      if (pushHash !== false) {
-        try {
-          const desiredHash = targetName === 'home' ? '#home' : '#' + targetName;
-          if (window.location.hash !== desiredHash) {
-            window.location.hash = desiredHash;
-          }
-        } catch (e) {}
-      }
-      window.scrollTo(0, 0);
-    }
-
-    function goHome() { openScreen('home'); }
-
-    window.addEventListener('hashchange', function() {
-      const h = (window.location.hash || '').replace(/^#/, '');
-      applyScreenFromName(h || 'home');
-    });
-
-    function salvarApiKey() {
-      const k = document.getElementById('apiKeyInput').value.trim();
-      writeStorage('augusto_gemini_key', k);
-      alert('Chave configurada!');
-      goHome();
-    }
-
-    function copiarBackupJSON() {
-      const payload = JSON.stringify({ state: state, savedAt: new Date().toISOString() }, null, 2);
-      const box = document.getElementById('backupInput');
-      if (box) box.value = payload;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(payload).catch(function(){});
-      }
-      alert('Backup JSON copiado e exibido na caixa abaixo!');
-    }
-
-    function restaurarBackupJSON() {
-      const raw = (document.getElementById('backupInput').value || '').trim();
-      if (!raw) { alert('Cole o JSON de backup primeiro.'); return; }
-      try {
-        const parsed = JSON.parse(raw);
-        const incoming = parsed.state ? parsed.state : parsed;
-        state = Object.assign({ atendimentos: [], orcamentos: [], os: [], contatos: [], caixa: [] }, incoming);
-        saveState();
-        alert('Dados restaurados com sucesso!');
-      } catch (e) {
-        alert('JSON inválido. Verifique o texto colado.');
-      }
-    }
-
-    async function callGemini(userText) {
-      const key = readStorage('augusto_gemini_key');
-      if (!key) return null;
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-            contents: [{ role: 'user', parts: [{ text: userText }] }]
-          })
-        });
-        const data = await res.json();
-        return data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]
-          ? data.candidates[0].content.parts[0].text
-          : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function toggleVoice() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        alert('Use o microfone do teclado Samsung ou digite o comando na barra.');
-        return;
-      }
-      if (!recognition) {
-        recognition = new SpeechRec();
-        recognition.lang = 'pt-BR';
-        recognition.interimResults = false;
-        recognition.onresult = function(e) {
-          document.getElementById('globalInput').value = e.results[0][0].transcript;
-          handleCommand();
-        };
-        recognition.onend = function() {
-          isListening = false;
-          document.getElementById('micBtn').classList.remove('listening');
-        };
-      }
-      if (isListening) {
-        recognition.stop();
-      } else {
-        isListening = true;
-        document.getElementById('micBtn').classList.add('listening');
-        recognition.start();
-      }
-    }
-
-    function usarExemplo(txt) {
-      document.getElementById('globalInput').value = txt;
-      handleCommand();
-    }
-
-    async function handleCommand() {
-      const raw = document.getElementById('globalInput').value.trim();
-      if (!raw) return;
-      const lower = raw.toLowerCase();
-
-      if (lower.startsWith('altera') || lower.startsWith('muda') || lower.startsWith('atualiza')) {
-        const found = state.contatos.find(c => lower.includes(c.nome.toLowerCase()));
-        if (!found) {
-          alert('Não encontrei esse nome nos contatos cadastrados.');
-          return;
-        }
-        const telMatch = raw.match(/(\(?\d{2}\)?\s*\d{4,5}[-\s]?\d{4})/);
-        const endMatch = raw.match(/endere[çc]o\s+(?:de\s+.+?\s+)?para\s+([^,.;]+)/i);
-        const novoTel = telMatch ? telMatch[1] : found.tel;
-        const novoInfo = endMatch ? endMatch[1].trim() : found.info;
-
-        pendingAction = { type: 'update_contato', id: found.id, novoTel, novoInfo };
-        document.getElementById('confirmText').innerHTML =
-          `<strong>Atualizar Contato:</strong> ${found.nome}<br>` +
-          `Telefone: <s>${found.tel || '-'}</s> → <strong>${novoTel}</strong><br>` +
-          `Info/Endereço: <s>${found.info || '-'}</s> → <strong>${novoInfo}</strong>`;
-        document.getElementById('confirmBox').classList.add('show');
-        return;
-      }
-
-      if (lower.startsWith('cadastra') || lower.startsWith('salva cliente') || lower.startsWith('novo cliente')) {
-        const telMatch = raw.match(/(\(?\d{2}\)?\s*\d{4,5}[-\s]?\d{4})/);
-        const semPrefixo = raw.replace(/^(cadastra|salva|novo)\s+(o\s+|a\s+)?(cliente|fornecedor)?\s*/i, '');
-        const partes = semPrefixo.split(',').map(p => p.trim());
-        const nome = partes[0] || 'Novo Contato';
-        const tel = telMatch ? telMatch[1] : '';
-        const info = partes.filter(p => p !== nome && (!tel || !p.includes(tel))).join(' • ');
-        const tipo = lower.includes('fornecedor') ? 'Fornecedor' : 'Cliente';
-
-        pendingAction = { type: 'add_contato', data: { id: Date.now(), tipo, nome, tel, info } };
-        document.getElementById('confirmText').innerHTML =
-          `<strong>Novo ${tipo}:</strong> ${nome}<br>Telefone: ${tel || 'Não informado'}<br>Detalhes: ${info || '-'}`;
-        document.getElementById('confirmBox').classList.add('show');
-        return;
-      }
-
-      if (lower.startsWith('entrada') || lower.startsWith('saída') || lower.startsWith('saida') || lower.startsWith('gasto')) {
-        const tipo = lower.startsWith('entrada') ? 'entrada' : 'saida';
-        const valMatch = raw.match(/(\d+[.,]\d{1,2}|\d+)/);
-        const valor = valMatch ? parseFloat(valMatch[1].replace(',', '.')) : 0;
-        let custodia = 'Caixa';
-        if (lower.includes('roseli')) custodia = 'Roseli';
-        else if (lower.includes('andré') || lower.includes('andre')) custodia = 'André';
-        else if (lower.includes('joelson')) custodia = 'Joelson';
-        const quem = custodia === 'Caixa' ? 'Joelson' : custodia;
-
-        pendingAction = {
-          type: 'add_caixa',
-          data: { id: Date.now(), data: new Date().toLocaleDateString('pt-BR'), tipo, desc: raw, valor, quem, custodia }
-        };
-        document.getElementById('confirmText').innerHTML =
-          `<strong>Lançamento no Caixa (${tipo.toUpperCase()}):</strong><br>` +
-          `Descrição: ${raw}<br>Valor: <strong>R$ ${valor.toFixed(2)}</strong> • Custódia: <strong>${custodia}</strong>`;
-        document.getElementById('confirmBox').classList.add('show');
-        return;
-      }
-
-      openScreen('cerebro');
-      const box = document.getElementById('respCerebro');
-      box.style.display = 'block';
-      box.textContent = 'Augusto analisando solicitação...';
-      const aiReply = await callGemini(raw);
-      box.textContent = aiReply || `Augusto (Modo Local):
-
-Recebi: "${raw}".
-• Para cadastrar: "Cadastra cliente Nome, telefone, veículo"
-• Para alterar: "Altera telefone de Nome para ..."
-• Para caixa: "Entrada ..." ou "Gasto ..."`;
-      document.getElementById('globalInput').value = '';
-    }
-
-    function confirmPendingAction() {
-      if (!pendingAction) return;
-      if (pendingAction.type === 'add_contato') state.contatos.unshift(pendingAction.data);
-      if (pendingAction.type === 'update_contato') {
-        const idx = state.contatos.findIndex(c => c.id === pendingAction.id);
-        if (idx >= 0) {
-          state.contatos[idx].tel = pendingAction.novoTel;
-          state.contatos[idx].info = pendingAction.novoInfo;
-        }
-      }
-      if (pendingAction.type === 'add_caixa') state.caixa.unshift(pendingAction.data);
-      pendingAction = null;
-      document.getElementById('confirmBox').classList.remove('show');
-      document.getElementById('globalInput').value = '';
-      saveState();
-    }
-
-    function cancelPendingAction() {
-      pendingAction = null;
-      document.getElementById('confirmBox').classList.remove('show');
-    }
-
-    async function gerarRespostaAtendimento() {
-      const msg = document.getElementById('msgCliente').value.trim();
-      if (!msg) return;
-      const box = document.getElementById('respAtendimento');
-      box.style.display = 'block';
-      box.textContent = 'Preparando resposta cordial e triagem...';
-      const ai = await callGemini(`Triagem de cliente para Neumann Renovadora de Veículos. Mensagem recebida: "${msg}". Gere: 1) Resposta cordial para WhatsApp pedindo modelo/ano do veículo e fotos nítidas do dano; 2) Resumo curto interno de triagem.`);
-      const respostaFinal = ai ||
-        `Olá! Tudo bem? Aqui é o Augusto, assistente virtual da Neumann Renovadora de Veículos.
-
-Para agilizar sua triagem de funilaria/pintura, por favor me informe o modelo e ano do veículo e envie fotos nítidas da área afetada.`;
-      box.textContent = respostaFinal;
-      state.atendimentos.unshift({ id: Date.now(), data: new Date().toLocaleDateString('pt-BR'), msg, resposta: respostaFinal });
-      saveState();
-    }
-
-    function salvarOrcamento() {
-      const veiculo = document.getElementById('orcVeiculo').value.trim();
-      const pecas = document.getElementById('orcPecas').value.trim();
-      const servicos = document.getElementById('orcServicos').value.trim();
-      if (!veiculo) { alert('Informe o cliente e o veículo.'); return; }
-      state.orcamentos.unshift({
-        id: Date.now(),
-        veiculo,
-        pecas: pecas || 'Nenhuma peça listada',
-        servicos: servicos || 'Avaliação técnica presencial necessária',
-        status: 'Aguardando aprovação'
-      });
-      document.getElementById('orcVeiculo').value = '';
-      document.getElementById('orcPecas').value = '';
-      document.getElementById('orcServicos').value = '';
-      saveState();
-    }
-
-    async function revisarOrcamentoIA() {
-      const veiculo = document.getElementById('orcVeiculo').value.trim();
-      const pecas = document.getElementById('orcPecas').value.trim();
-      const servicos = document.getElementById('orcServicos').value.trim();
-      const box = document.getElementById('respOrcamento');
-      box.style.display = 'block';
-      box.textContent = 'Revisando estrutura do orçamento...';
-      const ai = await callGemini(`Revise este rascunho de orçamento da Neumann Renovadora de Veículos sem inventar preços: Veículo: ${veiculo}. Peças: ${pecas}. Serviços: ${servicos}.`);
-      box.textContent = ai || `Rascunho organizado (Aguardando aprovação):
-• Veículo: ${veiculo || '-'}
-• Peças/Insumos: ${pecas || 'A definir'}
-• Serviços: ${servicos || 'A definir'}
-• Observação: Sujeito à inspeção técnica presencial na oficina.`;
-    }
-
-    function salvarOS() {
-      const veiculo = document.getElementById('osVeiculo').value.trim();
-      const etapa = document.getElementById('osEtapa').value;
-      if (!veiculo) { alert('Informe o veículo e cliente.'); return; }
-      state.os.unshift({ id: Date.now(), veiculo, etapa, data: new Date().toLocaleDateString('pt-BR') });
-      document.getElementById('osVeiculo').value = '';
-      saveState();
-    }
-
-    function avancarOS(id) {
-      const etapas = ['Triagem / Orçamento', 'Funilaria / Spotter Cyborg', 'Preparação', 'Pintura', 'Polimento / Pronto'];
-      const item = state.os.find(o => o.id === id);
-      if (!item) return;
-      item.etapa = etapas[(etapas.indexOf(item.etapa) + 1) % etapas.length];
-      saveState();
-    }
-
-    function lancarCaixaManual() {
-      const tipo = document.getElementById('cxTipo').value;
-      const desc = document.getElementById('cxDesc').value.trim();
-      const valor = parseFloat(document.getElementById('cxValor').value || '0');
-      const quem = document.getElementById('cxQuem').value;
-      const custodia = document.getElementById('cxCustodia').value;
-      if (!desc || !valor) { alert('Preencha descrição e valor.'); return; }
-      state.caixa.unshift({ id: Date.now(), data: new Date().toLocaleDateString('pt-BR'), tipo, desc, valor, quem, custodia });
-      document.getElementById('cxDesc').value = '';
-      document.getElementById('cxValor').value = '';
-      saveState();
-    }
-
-    function calcularCaixa() {
-      let entradas = 0, saidas = 0;
-      const custodia = { Caixa: 0, Joelson: 0, Roseli: 0, André: 0 };
-      state.caixa.forEach(item => {
-        const sinal = item.tipo === 'entrada' ? 1 : -1;
-        if (item.tipo === 'entrada') entradas += item.valor;
-        else saidas += item.valor;
-        if (custodia[item.custodia] !== undefined) custodia[item.custodia] += sinal * item.valor;
-      });
-      return { entradas, saidas, liquido: entradas - saidas, custodia };
-    }
-
-    function copiarResumoSemana() {
-      const c = calcularCaixa();
-      const linhas = state.caixa.map(i => `${i.data} | ${i.tipo.toUpperCase()} | ${i.desc} | ${i.quem} (${i.custodia}) | R$ ${i.valor.toFixed(2)}`).join('
-');
-      const texto = `FECHAMENTO SEMANAL — NEUMANN RENOVADORA DE VEÍCULOS
-Entradas: R$ ${c.entradas.toFixed(2)}
-Saídas/Notas: R$ ${c.saidas.toFixed(2)}
-Saldo Líquido: R$ ${c.liquido.toFixed(2)}
-Custódia -> Caixa: R$ ${c.custodia.Caixa.toFixed(2)} | Joelson: R$ ${c.custodia.Joelson.toFixed(2)} | Roseli: R$ ${c.custodia.Roseli.toFixed(2)} | André: R$ ${c.custodia.André.toFixed(2)}
-
-LANÇAMENTOS:
-${linhas}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(texto).catch(function(){});
-      }
-      alert('Resumo semanal pronto para copiar/colar!');
-    }
-
-    function salvarContatoManual() {
-      const tipo = document.getElementById('cliTipo').value;
-      const nome = document.getElementById('cliNome').value.trim();
-      const tel = document.getElementById('cliTel').value.trim();
-      const info = document.getElementById('cliInfo').value.trim();
-      if (!nome) { alert('Informe o nome.'); return; }
-      state.contatos.unshift({ id: Date.now(), tipo, nome, tel, info });
-      document.getElementById('cliNome').value = '';
-      document.getElementById('cliTel').value = '';
-      document.getElementById('cliInfo').value = '';
-      saveState();
-    }
-
-    function renderAll() {
-      document.getElementById('cntAtend').textContent = state.atendimentos.length;
-      document.getElementById('cntOrc').textContent = state.orcamentos.length;
-      document.getElementById('cntOS').textContent = state.os.length;
-      document.getElementById('badgeAtend').textContent = state.atendimentos.length;
-      document.getElementById('badgeOrc').textContent = state.orcamentos.length;
-      document.getElementById('badgeOS').textContent = state.os.length;
-
-      const c = calcularCaixa();
-      document.getElementById('caixaResumoTopo').textContent = `Saldo: R$ ${c.liquido.toFixed(2)}`;
-      document.getElementById('resumoCaixaDetalhe').textContent =
-        `Entradas: R$ ${c.entradas.toFixed(2)} | Saídas: R$ ${c.saidas.toFixed(2)} | Líquido: R$ ${c.liquido.toFixed(2)}
-` +
-        `Custódia -> Caixa: R$ ${c.custodia.Caixa.toFixed(2)} • Joelson: R$ ${c.custodia.Joelson.toFixed(2)} • Roseli: R$ ${c.custodia.Roseli.toFixed(2)} • André: R$ ${c.custodia.André.toFixed(2)}`;
-
-      document.getElementById('listaAtendimentos').innerHTML = state.atendimentos.length
-        ? state.atendimentos.map(a => `<div class="list-item"><strong>${a.data}</strong> — ${a.msg}<br><span class="badge">Triagem salva</span></div>`).join('')
-        : '<p style="font-size:0.8rem;color:#94a3b8;">Nenhum atendimento registrado ainda.</p>';
-
-      document.getElementById('listaOrcamentos').innerHTML = state.orcamentos.length
-        ? state.orcamentos.map(o => `<div class="list-item"><strong>${o.veiculo}</strong><br>Peças: ${o.pecas}<br>Serviços: ${o.servicos}<br><span class="badge">${o.status}</span></div>`).join('')
-        : '<p style="font-size:0.8rem;color:#94a3b8;">Nenhum orçamento registrado ainda.</p>';
-
-      document.getElementById('listaOS').innerHTML = state.os.length
-        ? state.os.map(o => `<div class="list-item" onclick="avancarOS(${o.id})" style="cursor:pointer;"><strong>${o.veiculo}</strong> (${o.data})<br><span class="badge">${o.etapa} ↻</span></div>`).join('')
-        : '<p style="font-size:0.8rem;color:#94a3b8;">Nenhum veículo ativo na oficina.</p>';
-
-      document.getElementById('listaCaixa').innerHTML = state.caixa.map(i =>
-        `<div class="list-item"><strong>${i.tipo === 'entrada' ? '+' : '-'} R$ ${i.valor.toFixed(2)}</strong> — ${i.desc}<br><span class="badge">${i.quem} • ${i.custodia} (${i.data})</span></div>`
-      ).join('');
-
-      document.getElementById('listaContatos').innerHTML = state.contatos.length
-        ? state.contatos.map(ct => `<div class="list-item"><strong>${ct.nome}</strong> (${ct.tipo})<br>Tel: ${ct.tel || '-'} • ${ct.info || '-'}</div>`).join('')
-        : '<p style="font-size:0.8rem;color:#94a3b8;">Nenhum contato cadastrado ainda.</p>';
-    }
-
-    loadInitialState();
-    const startHash = (window.location.hash || '').replace(/^#/, '');
-    applyScreenFromName(startHash || 'home');
-  </script>
+<div class="app">
+<header class="header"><div class="brand"><h1>🧠 AUGUSTO — NEUMANN AI</h1><p>Assistente Executivo Virtual • Neumann Renovadora de Veículos</p></div><div class="status" id="connectionStatus">● Modo local</div></header>
+<nav id="nav">
+<button data-screen="home" class="active">Início</button><button data-screen="cerebro">Cérebro</button><button data-screen="atendimento">Atendimento</button><button data-screen="clientes">Clientes</button><button data-screen="orcamentos">Orçamentos</button><button data-screen="os">Ordens de serviço</button><button data-screen="caixa">Caixa</button><button data-screen="config">Configurações</button>
+</nav>
+<div id="pendingBox" class="confirm"><strong>⚠️ Augusto está solicitando autorização</strong><p id="pendingText"></p><div class="actions"><button class="btn good" id="confirmBtn">Confirmar ação</button><button class="btn secondary" id="cancelBtn">Cancelar</button></div></div>
+
+<section id="home" class="screen active">
+<div class="grid">
+<div class="metric"><strong id="mClientes">0</strong><span>Clientes</span></div><div class="metric"><strong id="mOrc">0</strong><span>Orçamentos</span></div><div class="metric"><strong id="mOS">0</strong><span>OS abertas</span></div>
+</div>
+<div class="card"><h2>Resumo financeiro</h2><div class="grid"><div class="metric"><strong id="mEntradas">R$ 0</strong><span>Entradas</span></div><div class="metric"><strong id="mSaidas">R$ 0</strong><span>Saídas</span></div><div class="metric"><strong id="mSaldo">R$ 0</strong><span>Saldo</span></div></div><p class="muted">Valores calculados a partir dos lançamentos registrados no caixa.</p></div>
+<div class="card"><h2>Comando rápido</h2><div class="field"><input id="quickCommand" placeholder="Ex.: Augusto, liste os orçamentos aguardando aprovação"></div><div class="actions"><button class="btn" id="quickSend">Enviar ao Augusto</button><button class="btn secondary" id="quickMic">🎙️ Falar</button></div></div>
+<div class="card"><h2>Visão geral</h2><p class="muted">Use o menu acima para registrar atendimentos, clientes, orçamentos, etapas da oficina e movimentações do caixa. As ações críticas ficam aguardando confirmação.</p><div class="notice warn">Nesta versão, o modo local grava neste navegador. Para sincronizar com Render/PostgreSQL e usar o GPT, configure a URL da API e publique também os endpoints do servidor descritos na documentação entregue com o projeto.</div></div>
+</section>
+
+<section id="cerebro" class="screen">
+<div class="card"><h2>🧠 Central de comando do Augusto</h2><p class="muted">Cérebro principal previsto: GPT via servidor seguro. A chave da OpenAI nunca deve ficar neste HTML.</p><div id="chatlog" class="chatlog"><div class="bubble ai">Olá! Sou Augusto, assistente virtual da Neumann AI. Posso ajudar a organizar informações e preparar ações para aprovação.</div></div><div class="field"><textarea id="chatInput" placeholder="Escreva seu comando..."></textarea></div><div class="actions"><button class="btn" id="chatSend">Enviar comando</button><button class="btn secondary" id="chatMic">🎙️ Voz</button></div><div class="notice">O servidor deve validar cada ação. O modelo de IA não recebe acesso direto ao banco: ele solicita operações permitidas, e o backend aplica as regras.</div></div>
+</section>
+
+<section id="atendimento" class="screen">
+<div class="card"><h2>💬 Atendimento ao cliente</h2><div class="field"><label>Mensagem recebida</label><textarea id="atMsg" placeholder="Cole aqui a mensagem recebida do cliente"></textarea></div><div class="field"><label>Contexto adicional (opcional)</label><input id="atContext" placeholder="Veículo, serviço ou observação"></div><button class="btn" id="makeReply">Preparar triagem e resposta</button><div id="atReply" class="notice" style="display:none;white-space:pre-wrap"></div><div class="actions"><button class="btn secondary" id="copyReply">Copiar resposta</button><button class="btn secondary" id="saveAt">Salvar atendimento</button></div></div><div class="card"><h2>Histórico</h2><div id="atList" class="list"></div></div>
+</section>
+
+<section id="clientes" class="screen">
+<div class="card"><h2>👥 Cadastro de clientes e fornecedores</h2><div class="field"><label>Categoria</label><select id="clTipo"><option>Cliente</option><option>Fornecedor</option></select></div><div class="field"><label>Nome</label><input id="clNome"></div><div class="field"><label>Telefone / WhatsApp</label><input id="clTel" inputmode="tel"></div><div class="field"><label>Veículo, endereço ou observação</label><textarea id="clInfo"></textarea></div><button class="btn" id="saveClient">Salvar contato</button></div><div class="card"><h2>Contatos registrados</h2><div id="clList" class="list"></div></div>
+</section>
+
+<section id="orcamentos" class="screen">
+<div class="card"><h2>🔧 Orçamento</h2><div class="field"><label>Cliente e veículo</label><input id="orCliente" placeholder="Nome do cliente — veículo/modelo/ano"></div><div class="two"><div class="field"><label>Peças e insumos (R$)</label><input id="orPecasValor" type="number" min="0" step=".01" placeholder="0,00"></div><div class="field"><label>Serviços / mão de obra (R$)</label><input id="orServicoValor" type="number" min="0" step=".01" placeholder="0,00"></div></div><div class="field"><label>Descrição das peças / insumos</label><textarea id="orPecas"></textarea></div><div class="field"><label>Descrição dos serviços</label><textarea id="orServicos" placeholder="Funilaria, Spotter Cyborg, preparação, pintura, polimento..."></textarea></div><div class="field"><label>Observações</label><textarea id="orObs"></textarea></div><button class="btn" id="saveQuote">Salvar orçamento como aguardando aprovação</button><div id="quoteTotal" class="notice">Total calculado: R$ 0,00</div></div><div class="card"><h2>Orçamentos</h2><div id="orList" class="list"></div></div>
+</section>
+
+<section id="os" class="screen">
+<div class="card"><h2>📋 Ordem de serviço</h2><div class="field"><label>Cliente e veículo</label><input id="osCliente" placeholder="Cliente — veículo"></div><div class="field"><label>Referência do orçamento (opcional)</label><input id="osOrc" placeholder="Número ou identificação do orçamento"></div><div class="field"><label>Etapa</label><select id="osEtapa"><option>Triagem / Orçamento</option><option>Aguardando aprovação</option><option>Funilaria / Spotter Cyborg</option><option>Preparação</option><option>Pintura</option><option>Polimento</option><option>Pronto para entrega</option><option>Entregue / Encerrada</option></select></div><div class="field"><label>Observações</label><textarea id="osObs"></textarea></div><button class="btn" id="saveOS">Criar ordem de serviço</button></div><div class="card"><h2>Veículos em acompanhamento</h2><div id="osList" class="list"></div></div>
+</section>
+
+<section id="caixa" class="screen">
+<div class="card"><h2>💰 Caixa da oficina</h2><div class="field"><label>Tipo de lançamento</label><select id="cxTipo"><option value="entrada">Entrada</option><option value="saida">Saída / despesa</option></select></div><div class="field"><label>Descrição / veículo / documento</label><input id="cxDesc"></div><div class="two"><div class="field"><label>Valor (R$)</label><input id="cxValor" type="number" min="0" step=".01"></div><div class="field"><label>Data</label><input id="cxData" type="date"></div></div><div class="two"><div class="field"><label>Responsável pelo lançamento</label><select id="cxQuem"><option>Joelson</option><option>Roseli</option><option>André</option></select></div><div class="field"><label>Custódia / pagamento</label><select id="cxCustodia"><option>Caixa</option><option>Joelson</option><option>Roseli</option><option>André</option></select></div></div><button class="btn" id="saveCash">Registrar lançamento</button><button class="btn secondary" id="cashReport">Copiar relatório do caixa</button></div><div class="card"><h2>Lançamentos</h2><div id="cxList" class="list"></div></div></section>
+
+<section id="config" class="screen">
+<div class="card"><h2>⚙️ Conexão e segurança</h2><div class="field"><label>URL base do servidor Render</label><input id="apiBase" placeholder="https://seu-servico.onrender.com"></div><div class="actions"><button class="btn" id="saveConfig">Salvar configuração</button><button class="btn secondary" id="testApi">Testar conexão</button></div><p id="apiMessage" class="notice">Sem servidor configurado: o aplicativo funciona no modo local neste navegador.</p></div>
+<div class="card"><h2>Backup e restauração</h2><p class="muted">O backup contém os registros armazenados neste navegador. Guarde-o em local seguro.</p><div class="actions"><button class="btn" id="exportBackup">Baixar backup JSON</button><button class="btn secondary" id="importTrigger">Restaurar JSON</button></div><input type="file" id="importFile" accept="application/json" hidden></div>
+<div class="card"><h2>Integração com o servidor</h2><p class="muted">Contrato esperado nesta versão: GET /api/health; GET /api/state; PUT /api/state; POST /api/assistant. A autenticação e as permissões devem ser implementadas no backend. O navegador não deve receber DATABASE_URL nem OPENAI_API_KEY.</p><div class="notice warn">Ainda não há confirmação de que esses endpoints existam no seu serviço Render. Configurar a URL, por si só, não cria as rotas no servidor.</div></div>
+<div class="card"><h2>Regras operacionais</h2><ul class="muted" style="padding-left:19px;line-height:1.7"><li>Não inventar preços, custos ou prazos.</li><li>Separar peças/insumos de serviços/mão de obra.</li><li>Orçamentos ficam aguardando aprovação até autorização responsável.</li><li>Descontos, promessas comerciais e gastos com anúncios exigem aprovação.</li><li>Não enviar mensagens nem publicar conteúdo sem integração autorizada.</li><li>Proteger dados e imagens dos clientes.</li></ul></div>
+</section>
+<div class="footer">NEUMANN AI • AUGUSTO V5 • Aplicativo em evolução</div>
+</div>
+<script>
+"use strict";
+const STORE_KEY="augusto_neumann_v5";
+const CONFIG_KEY="augusto_neumann_config_v5";
+const emptyState=()=>({atendimentos:[],contatos:[],orcamentos:[],os:[],caixa:[]});
+let state=loadState(),config=loadConfig(),pending=null,lastReply="";
+const $=id=>document.getElementById(id);
+function loadState(){try{return {...emptyState(),...JSON.parse(localStorage.getItem(STORE_KEY)||"{}")}}catch{return emptyState()}}
+function loadConfig(){try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||"{}")}catch{return {}}}
+function persist(){try{const payload=JSON.stringify(state);localStorage.setItem(STORE_KEY,payload);if(localStorage.getItem(STORE_KEY)!==payload)throw new Error("A conferência da gravação falhou.");render();return true}catch(e){console.error("Falha ao salvar os dados do Augusto:",e);alert("ATENÇÃO: o Augusto NÃO confirmou o salvamento. Não feche esta página antes de exportar um backup. Verifique as permissões e o armazenamento do navegador. Detalhe: "+(e&&e.message?e.message:"erro desconhecido"));return false}}
+function money(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function id(){return Date.now()+Math.floor(Math.random()*1000)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showScreen(name){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===name));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.screen===name));window.scrollTo({top:0,behavior:"smooth"})}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-screen]");if(b)showScreen(b.dataset.screen)});
+function cashTotals(){let ent=0,sai=0;state.caixa.forEach(x=>x.tipo==="entrada"?ent+=Number(x.valor):sai+=Number(x.valor));return {ent,sai,saldo:ent-sai}}
+function card(title,body,sub="",buttons=""){return `<article class="item"><strong>${esc(title)}</strong><div class="sub">${esc(body)}</div>${sub?`<span class="tag">${esc(sub)}</span>`:""}${buttons}</article>`}
+function render(){
+$("mClientes").textContent=state.contatos.filter(x=>x.tipo==="Cliente").length;$("mOrc").textContent=state.orcamentos.length;$("mOS").textContent=state.os.filter(x=>x.etapa!=="Entregue / Encerrada").length;
+const c=cashTotals();$("mEntradas").textContent=money(c.ent);$("mSaidas").textContent=money(c.sai);$("mSaldo").textContent=money(c.saldo);
+$("clList").innerHTML=state.contatos.length?state.contatos.map(x=>card(x.nome,`${x.tipo} • ${x.tel||"Sem telefone"}\n${x.info||""}`,"Contato")).join(""):'<p class="empty">Nenhum contato cadastrado.</p>';
+$("atList").innerHTML=state.atendimentos.length?state.atendimentos.map(x=>card(x.data,x.mensagem+"\n\nResposta preparada: "+x.resposta,"Atendimento")).join(""):'<p class="empty">Nenhum atendimento registrado.</p>';
+$("orList").innerHTML=state.orcamentos.length?state.orcamentos.map(x=>card(x.cliente,`Peças: ${x.pecasDesc||"-"} (${money(x.pecasValor)})\nServiços: ${x.servicosDesc||"-"} (${money(x.servicoValor)})\nTotal: ${money(x.total)}\n${x.obs||""}`,x.status,`<div class="actions"><button class="btn small secondary" onclick="approveQuote(${x.id})">Marcar aprovado</button><button class="btn small secondary" onclick="createOSFromQuote(${x.id})">Criar OS</button></div>`)).join(""):'<p class="empty">Nenhum orçamento registrado.</p>';
+$("osList").innerHTML=state.os.length?state.os.map(x=>card(x.cliente,`Criada: ${x.data}\nOrçamento: ${x.orcamento||"-"}\n${x.obs||""}`,x.etapa,`<div class="actions"><button class="btn small secondary" onclick="advanceOS(${x.id})">Avançar etapa</button></div>`)).join(""):'<p class="empty">Nenhuma ordem de serviço.</p>';
+$("cxList").innerHTML=state.caixa.length?state.caixa.map(x=>card(`${x.tipo==="entrada"?"+":"−"} ${money(x.valor)} — ${x.descricao}`,`${x.data} • Lançado por ${x.quem} • Custódia: ${x.custodia}`,x.tipo==="entrada"?"Entrada":"Saída")).join(""):'<p class="empty">Nenhum lançamento.</p>';
+}
+function setPending(description,action){pending=action;$("pendingText").textContent=description;$("pendingBox").classList.add("show")}
+$("confirmBtn").onclick=()=>{if(!pending)return;const fn=pending;pending=null;$("pendingBox").classList.remove("show");fn();};
+$("cancelBtn").onclick=()=>{pending=null;$("pendingBox").classList.remove("show")};
+function approveQuote(qid){const q=state.orcamentos.find(x=>x.id===qid);if(!q)return;setPending(`Marcar orçamento de ${q.cliente} como APROVADO? Confirme que a autorização do cliente foi recebida.`,()=>{q.status="Aprovado";persist()})}
+function createOSFromQuote(qid){const q=state.orcamentos.find(x=>x.id===qid);if(!q)return;setPending(`Criar uma ordem de serviço para ${q.cliente}?`,()=>{state.os.unshift({id:id(),cliente:q.cliente,orcamento:String(q.id),etapa:"Triagem / Orçamento",data:new Date().toLocaleDateString("pt-BR"),obs:"Criada a partir do orçamento "+q.id});persist();showScreen("os")})}
+function advanceOS(oid){const o=state.os.find(x=>x.id===oid);if(!o)return;const stages=["Triagem / Orçamento","Aguardando aprovação","Funilaria / Spotter Cyborg","Preparação","Pintura","Polimento","Pronto para entrega","Entregue / Encerrada"];const next=stages[Math.min(stages.indexOf(o.etapa)+1,stages.length-1)];setPending(`Avançar ${o.cliente} de "${o.etapa}" para "${next}"?`,()=>{o.etapa=next;persist()})}
+$("saveClient").onclick=()=>{const nome=$("clNome").value.trim();if(!nome)return alert("Informe o nome.");state.contatos.unshift({id:id(),tipo:$("clTipo").value,nome,tel:$("clTel").value.trim(),info:$("clInfo").value.trim()});["clNome","clTel","clInfo"].forEach(k=>$(k).value="");persist()};
+function quoteCalc(){const p=Number($("orPecasValor").value||0),s=Number($("orServicoValor").value||0);$("quoteTotal").textContent="Total calculado: "+money(p+s)}
+$("orPecasValor").oninput=quoteCalc;$("orServicoValor").oninput=quoteCalc;
+$("saveQuote").onclick=()=>{const cliente=$("orCliente").value.trim();if(!cliente)return alert("Informe o cliente e o veículo.");const pv=Number($("orPecasValor").value||0),sv=Number($("orServicoValor").value||0);const q={id:id(),cliente,pecasValor:pv,servicoValor:sv,total:pv+sv,pecasDesc:$("orPecas").value.trim(),servicosDesc:$("orServicos").value.trim(),obs:$("orObs").value.trim(),status:"Aguardando aprovação",data:new Date().toLocaleDateString("pt-BR")};state.orcamentos.unshift(q);["orCliente","orPecasValor","orServicoValor","orPecas","orServicos","orObs"].forEach(k=>$(k).value="");quoteCalc();persist()};
+$("saveOS").onclick=()=>{const cliente=$("osCliente").value.trim();if(!cliente)return alert("Informe o cliente e veículo.");state.os.unshift({id:id(),cliente,orcamento:$("osOrc").value.trim(),etapa:$("osEtapa").value,data:new Date().toLocaleDateString("pt-BR"),obs:$("osObs").value.trim()});["osCliente","osOrc","osObs"].forEach(k=>$(k).value="");persist()};
+$("saveCash").onclick=()=>{const descricao=$("cxDesc").value.trim(),valor=Number($("cxValor").value);if(!descricao||!Number.isFinite(valor)||valor<=0)return alert("Informe uma descrição e um valor maior que zero.");const entry={id:id(),tipo:$("cxTipo").value,descricao,valor,data:$("cxData").value||new Date().toISOString().slice(0,10),quem:$("cxQuem").value,custodia:$("cxCustodia").value};setPending(`Registrar ${entry.tipo} de ${money(valor)}: ${descricao}. Responsável: ${entry.quem}. Custódia: ${entry.custodia}.`,()=>{state.caixa.unshift(entry);$("cxDesc").value="";$("cxValor").value="";persist()})};
+$("cxData").value=new Date().toISOString().slice(0,10);
+$("cashReport").onclick=async()=>{const c=cashTotals();const lines=state.caixa.map(x=>`${x.data} | ${x.tipo} | ${x.descricao} | ${x.quem} | ${x.custodia} | ${money(x.valor)}`).join("\n");const report=`NEUMANN — RELATÓRIO DE CAIXA\nEntradas: ${money(c.ent)}\nSaídas: ${money(c.sai)}\nSaldo: ${money(c.saldo)}\n\nLANÇAMENTOS\n${lines}`;await navigator.clipboard?.writeText(report);alert("Relatório preparado. Se a cópia não funcionar, verifique a permissão do navegador.")};
+$("makeReply").onclick=async()=>{const msg=$("atMsg").value.trim();if(!msg)return alert("Cole a mensagem do cliente.");const prompt=`Prepare triagem para a Neumann Renovadora de Veículos com base na mensagem abaixo. Gere uma resposta cordial para WhatsApp e um resumo interno. Não estime preço nem prazo; solicite modelo/ano e fotos quando necessário. Não diga que a mensagem foi enviada. Mensagem: ${msg}\nContexto: ${$("atContext").value}`;lastReply=await askAI(prompt,"Não consegui acessar o servidor GPT. Resposta-base: Olá! Tudo bem? Sou Augusto, assistente virtual da Neumann Renovadora de Veículos. Para iniciar a avaliação, informe o modelo e ano do veículo e, se possível, envie fotos nítidas da área afetada. O orçamento depende de avaliação técnica.");$("atReply").style.display="block";$("atReply").textContent=lastReply};
+$("copyReply").onclick=async()=>{if(!lastReply)return alert("Gere uma resposta primeiro.");await navigator.clipboard?.writeText(lastReply);alert("Resposta copiada, se a permissão do navegador permitir.")};
+$("saveAt").onclick=()=>{const mensagem=$("atMsg").value.trim();if(!mensagem||!lastReply)return alert("Gere uma resposta antes de salvar.");state.atendimentos.unshift({id:id(),data:new Date().toLocaleString("pt-BR"),mensagem,resposta:lastReply});persist();alert("Atendimento salvo no navegador.")};
+function addBubble(who,txt){const d=document.createElement("div");d.className="bubble "+who;d.textContent=txt;$("chatlog").appendChild(d);$("chatlog").scrollTop=$("chatlog").scrollHeight}
+async function sendChat(text){if(!text.trim())return;addBubble("user",text);$("chatInput").value="";addBubble("ai","Augusto está analisando...");const placeholder=$("chatlog").lastChild;const answer=await askAI(text,"Ainda não há conexão funcional com o GPT. Configure a URL do Render e implemente POST /api/assistant no servidor. Posso registrar clientes, orçamentos, OS e caixa pelos formulários do aplicativo.");placeholder.textContent=answer}
+$("chatSend").onclick=()=>sendChat($("chatInput").value);$("quickSend").onclick=()=>{const t=$("quickCommand").value;showScreen("cerebro");$("quickCommand").value="";sendChat(t)};
+async function askAI(message,fallback){const base=(config.apiBase||"").replace(/\/+$/,"");if(!base)return fallback;try{const res=await fetch(base+"/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,context:{application:"Augusto Neumann AI",version:"5.0",stateSummary:{clientes:state.contatos.length,orcamentos:state.orcamentos.length,os:state.os.length,caixa:state.caixa.length}}})});if(!res.ok)throw new Error("HTTP "+res.status);const data=await res.json();return data.reply||data.message||fallback}catch(e){return fallback+"\n\nDetalhe da conexão: "+e.message}}
+function voice(target){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("Reconhecimento de voz não disponível neste navegador. Use o microfone do teclado.");const r=new SR();r.lang="pt-BR";r.interimResults=false;r.onresult=e=>{const t=e.results[0][0].transcript;if(target==="chat"){ $("chatInput").value=t;sendChat(t)}else{$("quickCommand").value=t;showScreen("cerebro");sendChat(t)}};r.onerror=()=>alert("Não foi possível reconhecer a fala. Verifique a permissão do microfone.");r.start()}
+$("chatMic").onclick=()=>voice("chat");$("quickMic").onclick=()=>voice("quick");
+$("saveConfig").onclick=()=>{config.apiBase=$("apiBase").value.trim().replace(/\/+$/,"");localStorage.setItem(CONFIG_KEY,JSON.stringify(config));updateStatus();$("apiMessage").textContent="Configuração salva neste navegador."};
+async function testApi(){const base=(config.apiBase||"").replace(/\/+$/,"");if(!base)return $("apiMessage").textContent="Informe primeiro a URL base do servidor.";try{const r=await fetch(base+"/api/health");const d=await r.json();$("apiMessage").textContent="Resposta do servidor: "+JSON.stringify(d);$("connectionStatus").textContent="● Servidor respondeu"}catch(e){$("apiMessage").textContent="Falha no teste: "+e.message;$("connectionStatus").textContent="● Sem conexão"}}
+$("testApi").onclick=testApi;
+function updateStatus(){$("apiBase").value=config.apiBase||"";$("connectionStatus").textContent=config.apiBase?"● API configurada":"● Modo local"}
+$("exportBackup").onclick=()=>{const blob=new Blob([JSON.stringify({version:5,exportedAt:new Date().toISOString(),state},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-augusto-neumann-v5.json";a.click();URL.revokeObjectURL(a.href)};
+$("importTrigger").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());const incoming=obj.state||obj;if(!incoming||!Array.isArray(incoming.contatos)||!Array.isArray(incoming.caixa))throw new Error("Formato de backup inválido");setPending("Restaurar o backup? Os dados atuais do navegador serão substituídos.",()=>{state={...emptyState(),...incoming};persist();alert("Backup restaurado.")})}catch(err){alert("Não foi possível restaurar: "+err.message)}e.target.value=""};
+updateStatus();render();quoteCalc();
+</script>
 </body>
 </html>
