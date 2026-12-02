@@ -1,21 +1,22 @@
+
 AUGUSTO — PROJETO 2
 
-Backend de Inteligência Artificial — OpenAI
+Backend de Inteligência Artificial — Gemini
 
-Este projeto contém o backend responsável por conectar o aplicativo Augusto à API da OpenAI.
+Este projeto contém o backend responsável por conectar o aplicativo Augusto à API do Gemini.
 
 O aplicativo principal permanece separado e mantém sua interface atual.
 
 Arquivos
 
-- "server.js" — servidor responsável pela comunicação com a OpenAI.
+- "server.js" — servidor responsável pela comunicação com o Gemini.
 - "package.json" — configurações e dependências do Node.js.
 - "README.md" — documentação do projeto.
 
 Requisitos
 
 - Node.js versão 20 ou superior.
-- Conta com acesso à API da OpenAI.
+- Conta com acesso à API do Gemini.
 - Chave de API configurada no ambiente do Render.
 
 Instalação
@@ -36,14 +37,14 @@ Variáveis de ambiente
 
 Configure diretamente no painel do Render:
 
-- "OPENAI_API_KEY" — chave secreta da API OpenAI.
-- "OPENAI_MODEL" — modelo utilizado pelo Augusto.
+- "GEMINI_API_KEY" — chave secreta da API Gemini.
+- "GEMINI_MODEL" — modelo utilizado pelo Augusto.
 
 Modelo configurado inicialmente:
 
-"gpt-6.2-sol"
+"gemini-2.5-flash"
 
-Importante: nunca coloque a chave da OpenAI no HTML, no GitHub ou em mensagens públicas.
+Importante: nunca coloque a chave do Gemini no HTML, no GitHub ou em mensagens públicas.
 
 Endpoints
 
@@ -55,7 +56,7 @@ Enviar mensagem ao Augusto
 
 "POST /api/assistant"
 
-O servidor recebe a mensagem e encaminha a solicitação à API da OpenAI.
+O servidor recebe a mensagem e encaminha a solicitação à API do Gemini.
 
 Configuração no aplicativo
 
@@ -65,7 +66,7 @@ Depois, utilize o botão de teste para verificar a comunicação.
 
 Segurança
 
-- A chave da OpenAI permanece no ambiente protegido do Render.
+- A chave do Gemini permanece no ambiente protegido do Render.
 - O servidor possui limite de requisições.
 - O servidor possui limite de tamanho das mensagens.
 - A comunicação é protegida por CORS.
@@ -83,5 +84,5 @@ Essas funcionalidades precisarão de integração própria.
 
 Projeto: Augusto — Projeto 2
 Organização: NEUMANN AI
-Tecnologia: Node.js + OpenAI API
+Tecnologia: Node.js + Gemini API
 Hospedagem do aplicativo: Render
