@@ -1,172 +1,365 @@
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="theme-color" content="#071426">
-    <meta name="description" content="Augusto - Assistente inteligente Neumann AI">
 
-    <title>Augusto | Neumann AI</title>
+    <meta name="description" content="Augusto - Sistema Inteligente Neumann AI">
 
-    <!-- Estilos externos -->
+    <title>Augusto | NEUMANN AI</title>
+
     <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-    <div id="app">
+<div id="app">
 
-        <!-- CABEÇALHO -->
-        <header class="app-header">
-            <div class="brand">
-                <div class="brand-icon">A</div>
-                <div>
-                    <h1>AUGUSTO</h1>
-                    <span>NEUMANN AI</span>
-                </div>
+    <!-- CABEÇALHO -->
+    <header class="app-header">
+
+        <div class="brand">
+            <div class="brand-icon">A</div>
+
+            <div>
+                <h1>AUGUSTO</h1>
+                <span>NEUMANN AI</span>
             </div>
+        </div>
 
-            <div class="connection-status">
-                <span id="connection-indicator"></span>
-                <span id="connection-text">Verificando conexão...</span>
-            </div>
-        </header>
+        <div class="connection-status">
+            <span id="connection-indicator"
+                  data-status="checking"></span>
+            <span id="connection-text">
+                Verificando conexão...
+            </span>
+        </div>
 
-        <!-- MENU PRINCIPAL -->
-        <nav class="main-menu" aria-label="Menu principal">
+    </header>
 
-            <button data-page="inicio">Início</button>
-            <button data-page="cerebro">Cérebro</button>
-            <button data-page="atendimento">Atendimento</button>
-            <button data-page="clientes">Clientes</button>
-            <button data-page="orcamentos">Orçamentos</button>
-            <button data-page="os">Ordens de Serviço</button>
-            <button data-page="caixa">Caixa</button>
-            <button data-page="configuracoes">Configurações</button>
 
-        </nav>
+    <!-- MENU PRINCIPAL -->
+    <nav class="main-menu" aria-label="Menu principal">
 
-        <!-- CONTEÚDO -->
-        <main id="main-content">
+        <button data-page="inicio">Início</button>
 
-            <!-- INÍCIO -->
-            <section id="inicio" class="page active">
-                <h2>Bem-vindo ao Augusto</h2>
-                <p>Seu assistente inteligente Neumann AI.</p>
+        <button data-page="cerebro">Augusto IA</button>
 
-                <div class="dashboard">
-                    <div class="dashboard-card">
-                        <h3>Atendimentos</h3>
-                        <strong id="total-atendimentos">0</strong>
-                    </div>
+        <button data-page="atendimento">Atendimentos</button>
 
-                    <div class="dashboard-card">
-                        <h3>Clientes</h3>
-                        <strong id="total-clientes">0</strong>
-                    </div>
+        <button data-page="clientes">Clientes</button>
 
-                    <div class="dashboard-card">
-                        <h3>Orçamentos</h3>
-                        <strong id="total-orcamentos">0</strong>
-                    </div>
+        <button data-page="veiculos">Veículos</button>
 
-                    <div class="dashboard-card">
-                        <h3>Ordens de Serviço</h3>
-                        <strong id="total-os">0</strong>
-                    </div>
-                </div>
-            </section>
+        <button data-page="orcamentos">Orçamentos</button>
 
-            <!-- CÉREBRO -->
-            <section id="cerebro" class="page">
-                <h2>Cérebro do Augusto</h2>
-                <p>Inteligência artificial conectada ao Gemini.</p>
+        <button data-page="os">Ordens de Serviço</button>
 
-                <div id="ai-status">
-                    Aguardando conexão com o servidor.
-                </div>
+        <button data-page="caixa">Caixa</button>
 
-                <div class="chat-container">
-                    <div id="chat-messages"></div>
+        <button data-page="configuracoes">Configurações</button>
 
-                    <form id="chat-form">
-                        <textarea
-                            id="chat-input"
-                            placeholder="Digite sua mensagem para Augusto..."
-                            required
-                        ></textarea>
+    </nav>
 
-                        <button type="submit" id="send-message">
-                            Enviar mensagem
-                        </button>
-                    </form>
-                </div>
-            </section>
 
-            <!-- ATENDIMENTO -->
-            <section id="atendimento" class="page">
-                <h2>Atendimento</h2>
-                <div id="atendimento-content"></div>
-            </section>
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="main-content">
 
-            <!-- CLIENTES -->
-            <section id="clientes" class="page">
-                <h2>Clientes</h2>
-                <div id="clientes-content"></div>
-            </section>
 
-            <!-- ORÇAMENTOS -->
-            <section id="orcamentos" class="page">
-                <h2>Orçamentos</h2>
-                <div id="orcamentos-content"></div>
-            </section>
+        <!-- INÍCIO -->
+        <section id="inicio" class="page active">
 
-            <!-- ORDENS DE SERVIÇO -->
-            <section id="os" class="page">
-                <h2>Ordens de Serviço</h2>
-                <div id="os-content"></div>
-            </section>
+            <h2>Painel de Controle</h2>
 
-            <!-- CAIXA -->
-            <section id="caixa" class="page">
-                <h2>Controle de Caixa</h2>
-                <div id="caixa-content"></div>
-            </section>
+            <p>
+                Bem-vindo ao sistema de gestão
+                da Neumann Renovadora de Veículos.
+            </p>
 
-            <!-- CONFIGURAÇÕES -->
-            <section id="configuracoes" class="page">
-                <h2>Configurações</h2>
 
-                <label for="server-url">
-                    Endereço do servidor Render
-                </label>
+            <!-- ACESSO AO AUGUSTO -->
+            <div class="dashboard-card">
 
-                <input
-                    type="url"
-                    id="server-url"
-                    placeholder="https://seu-servidor.onrender.com"
-                >
+                <h3>Assistente Inteligente</h3>
 
-                <button id="save-server">
-                    Salvar servidor
+                <h2>Olá! Eu sou o Augusto.</h2>
+
+                <p>
+                    Estou pronto para ajudar nos atendimentos,
+                    veículos, orçamentos e serviços da Neumann.
+                </p>
+
+                <button
+                    type="button"
+                    data-page="cerebro"
+                    class="talk-augusto">
+
+                    FALAR COM AUGUSTO
+
                 </button>
 
-                <div id="settings-status"></div>
-            </section>
+            </div>
 
-        </main>
 
-        <!-- RODAPÉ -->
-        <footer class="app-footer">
-            <p>Augusto - Neumann AI</p>
-            <span>Inteligência e tecnologia automotiva</span>
-        </footer>
+            <!-- INDICADORES -->
+            <div class="dashboard">
 
-    </div>
+                <div class="dashboard-card">
+                    <h3>Atendimentos</h3>
+                    <strong id="total-atendimentos">0</strong>
+                </div>
 
-    <!-- JavaScript externo -->
-    <script src="./app.js" defer></script>
+                <div class="dashboard-card">
+                    <h3>Clientes</h3>
+                    <strong id="total-clientes">0</strong>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Orçamentos</h3>
+                    <strong id="total-orcamentos">0</strong>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Ordens de Serviço</h3>
+                    <strong id="total-os">0</strong>
+                </div>
+
+            </div>
+
+
+            <!-- ACESSOS RÁPIDOS -->
+            <h2>Acessos Rápidos</h2>
+
+            <div class="dashboard">
+
+                <button type="button" data-page="clientes">
+                    Cadastrar Cliente
+                </button>
+
+                <button type="button" data-page="veiculos">
+                    Cadastrar Veículo
+                </button>
+
+                <button type="button" data-page="orcamentos">
+                    Novo Orçamento
+                </button>
+
+                <button type="button" data-page="atendimento">
+                    Novo Atendimento
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CÉREBRO / CHAT -->
+        <section id="cerebro" class="page">
+
+            <h2>Augusto — Inteligência Artificial</h2>
+
+            <p>
+                Converse diretamente com o assistente
+                inteligente da Neumann.
+            </p>
+
+            <div id="ai-status">
+                Conectando ao servidor Gemini...
+            </div>
+
+
+            <div class="chat-container">
+
+                <div id="chat-messages">
+
+                    <div class="chat-message assistant">
+
+                        <strong>Augusto</strong>
+
+                        <p>
+                            Olá! Sou o Augusto, assistente inteligente
+                            da NEUMANN AI.
+
+                            Como posso ajudar você hoje?
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form id="chat-form">
+
+                    <textarea
+                        id="chat-input"
+                        placeholder="Digite sua mensagem para Augusto..."
+                        required>
+                    </textarea>
+
+                    <button
+                        type="submit"
+                        id="send-message">
+
+                        Enviar mensagem
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ATENDIMENTOS -->
+        <section id="atendimento" class="page">
+
+            <h2>Atendimentos</h2>
+
+            <p>
+                Registro e acompanhamento dos atendimentos.
+            </p>
+
+            <div id="atendimento-content"></div>
+
+        </section>
+
+
+
+        <!-- CLIENTES -->
+        <section id="clientes" class="page">
+
+            <h2>Cadastro de Clientes</h2>
+
+            <p>
+                Gerenciamento dos clientes da Neumann.
+            </p>
+
+            <div id="clientes-content"></div>
+
+        </section>
+
+
+
+        <!-- VEÍCULOS -->
+        <section id="veiculos" class="page">
+
+            <h2>Cadastro de Veículos</h2>
+
+            <p>
+                Cadastro e consulta dos veículos dos clientes.
+            </p>
+
+            <div id="veiculos-content"></div>
+
+        </section>
+
+
+
+        <!-- ORÇAMENTOS -->
+        <section id="orcamentos" class="page">
+
+            <h2>Orçamentos</h2>
+
+            <p>
+                Elaboração e acompanhamento de orçamentos.
+            </p>
+
+            <div id="orcamentos-content"></div>
+
+        </section>
+
+
+
+        <!-- ORDENS DE SERVIÇO -->
+        <section id="os" class="page">
+
+            <h2>Ordens de Serviço</h2>
+
+            <p>
+                Controle dos serviços realizados nos veículos.
+            </p>
+
+            <div id="os-content"></div>
+
+        </section>
+
+
+
+        <!-- CAIXA -->
+        <section id="caixa" class="page">
+
+            <h2>Controle Financeiro</h2>
+
+            <p>
+                Entradas, saídas e movimentações financeiras.
+            </p>
+
+            <div id="caixa-content"></div>
+
+        </section>
+
+
+
+        <!-- CONFIGURAÇÕES -->
+        <section id="configuracoes" class="page">
+
+            <h2>Configurações</h2>
+
+            <p>
+                Configuração da comunicação com o servidor.
+            </p>
+
+            <label for="server-url">
+                Endereço do servidor Render
+            </label>
+
+            <input
+                type="url"
+                id="server-url"
+                placeholder="https://seu-servidor.onrender.com">
+
+            <button
+                type="button"
+                id="save-server">
+
+                Salvar servidor
+
+            </button>
+
+            <div id="settings-status"></div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="app-footer">
+
+        <p>AUGUSTO — NEUMANN AI</p>
+
+        <span>
+            Inteligência Artificial e Gestão Automotiva
+        </span>
+
+        <span>
+            Neumann Renovadora de Veículos
+        </span>
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT EXTERNO -->
+<script src="./app.js" defer></script>
 
 </body>
 </html>
