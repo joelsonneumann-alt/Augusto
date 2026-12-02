@@ -1,88 +1,138 @@
 
-AUGUSTO — PROJETO 2
 
-Backend de Inteligência Artificial — Gemini
+# AUGUSTO V5 — NEUMANN AI
+## Projeto 2 · Backend de Inteligência Artificial com Google Gemini
 
-Este projeto contém o backend responsável por conectar o aplicativo Augusto à API do Gemini.
+Este repositório contém o backend responsável por conectar o aplicativo Augusto à API do Google Gemini.
 
-O aplicativo principal permanece separado e mantém sua interface atual.
+**O provedor de inteligência artificial deste projeto permanece sendo o Google Gemini.**
 
-Arquivos
+O backend é executado no Render e mantém a chave da API protegida no ambiente do servidor.
 
-- "server.js" — servidor responsável pela comunicação com o Gemini.
-- "package.json" — configurações e dependências do Node.js.
-- "README.md" — documentação do projeto.
+## 1. Arquitetura do projeto
 
-Requisitos
+Fluxo de comunicação:
+
+1. O usuário envia uma mensagem pelo aplicativo Augusto.
+2. O aplicativo encaminha a mensagem ao backend no Render.
+3. O backend utiliza a chave protegida para consultar o Gemini.
+4. O backend devolve a resposta ao aplicativo.
+
+## 2. Arquivos do projeto
+
+- `server.js` — servidor Node.js e integração com Gemini.
+- `package.json` — configurações e comandos do projeto.
+- `README.md` — documentação técnica.
+- `index.html` — interface do aplicativo, mantida separadamente.
+- `app.js` — JavaScript responsável pelas funcionalidades do aplicativo, quando separado do HTML.
+
+## 3. Requisitos
 
 - Node.js versão 20 ou superior.
-- Conta com acesso à API do Gemini.
-- Chave de API configurada no ambiente do Render.
+- Chave válida da API Google Gemini.
+- Serviço configurado no Render.
 
-Instalação
+## 4. Configuração no Render
 
-Com os arquivos na raiz do repositório, o Render deverá utilizar:
-
-Build Command:
-
+**Build Command**
+```bash
 npm install
+```
 
-Start Command:
-
+**Start Command**
+```bash
 npm start
+```
 
-Runtime: Node.js
+**Runtime:** Node.js.
 
-Variáveis de ambiente
+### Variáveis de ambiente
 
-Configure diretamente no painel do Render:
+Configure no painel do Render:
 
-- "GEMINI_API_KEY" — chave secreta da API Gemini.
-- "GEMINI_MODEL" — modelo utilizado pelo Augusto.
+| Variável | Finalidade |
+|---|---|
+| `GEMINI_API_KEY` | Chave secreta da API Gemini |
+| `GEMINI_MODEL` | Modelo Gemini utilizado pelo servidor |
 
-Modelo configurado inicialmente:
+Modelo padrão definido no código:
 
-"gemini-2.5-flash"
+`gemini-2.5-flash`
 
-Importante: nunca coloque a chave do Gemini no HTML, no GitHub ou em mensagens públicas.
+**Segurança:** nunca coloque a chave Gemini no HTML, no JavaScript do frontend ou no GitHub.
 
-Endpoints
+## 5. Endpoints disponíveis
 
-Verificar funcionamento
+### Verificar o servidor
 
-"GET /api/health"
+`GET /api/health`
 
-Enviar mensagem ao Augusto
+Retorna informações básicas sobre o funcionamento do backend e a configuração do provedor Gemini.
 
-"POST /api/assistant"
+A indicação de chave configurada não significa necessariamente que a chave seja válida.
 
-O servidor recebe a mensagem e encaminha a solicitação à API do Gemini.
+### Conversar com Augusto
 
-Configuração no aplicativo
+`POST /api/assistant`
 
-No aplicativo Augusto, acesse Configurações e informe a URL pública do backend no campo de endereço da API.
+Recebe a mensagem do aplicativo, encaminha a solicitação ao Gemini e devolve a resposta.
 
-Depois, utilize o botão de teste para verificar a comunicação.
+## 6. Configuração do aplicativo
 
-Segurança
+No aplicativo Augusto:
 
-- A chave do Gemini permanece no ambiente protegido do Render.
-- O servidor possui limite de requisições.
-- O servidor possui limite de tamanho das mensagens.
-- A comunicação é protegida por CORS.
-- Ações comerciais sensíveis exigem aprovação dos responsáveis.
+1. Acesse Configurações.
+2. Informe a URL pública do backend no Render.
+3. Salve a configuração.
+4. Utilize o botão de teste de conexão.
+5. Faça um teste de conversa com Augusto.
 
-Limitações atuais
+O domínio do frontend precisa estar autorizado na configuração CORS do servidor.
 
-Esta versão conecta o Augusto à inteligência artificial para conversação.
+## 7. Segurança
 
-Ela não oferece, por si só, acesso direto ao banco de dados nem autorização para cadastrar, alterar ou excluir clientes, orçamentos ou ordens de serviço.
+O backend possui medidas de proteção:
 
-Essas funcionalidades precisarão de integração própria.
+- Chave Gemini armazenada no ambiente do Render.
+- Limite de requisições.
+- Limite de tamanho das mensagens.
+- Controle de origens por CORS.
+
+Nunca compartilhe credenciais ou publique chaves secretas.
+
+## 8. Limitações atuais
+
+A integração atual permite a conversação com o Gemini.
+
+Ainda não existe integração completa com banco de dados para sincronizar automaticamente:
+
+- Clientes.
+- Orçamentos.
+- Ordens de serviço.
+- Movimentações do caixa.
+
+Essas funcionalidades precisam de desenvolvimento e integração próprios.
+
+Até que sejam implementadas e testadas, os dados locais não devem ser considerados sincronizados com um banco remoto.
+
+## 9. Roteiro de testes
+
+Após alterações no projeto, verificar:
+
+1. Se o serviço Render está ativo.
+2. Se `/api/health` responde corretamente.
+3. Se a chave Gemini está configurada.
+4. Se o domínio do aplicativo está autorizado no CORS.
+5. Se `/api/assistant` recebe e devolve respostas do Gemini.
+6. Se o aplicativo exibe corretamente as respostas.
 
 ---
 
-Projeto: Augusto — Projeto 2
-Organização: NEUMANN AI
-Tecnologia: Node.js + Gemini API
-Hospedagem do aplicativo: Render
+## IDENTIFICAÇÃO DO PROJETO
+
+**Projeto:** Augusto V5 — Neumann AI  
+**Versão:** Projeto 2  
+**Organização:** NEUMANN AI  
+**Backend:** Node.js  
+**Inteligência Artificial:** Google Gemini API  
+**Hospedagem:** Render
