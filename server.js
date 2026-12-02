@@ -1,11 +1,12 @@
- "use strict";
+
+"use strict";
 
 const http = require("node:http");
 
 const PORT = Number(process.env.PORT || 10000);
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY || "";
-// Defina no Render com um modelo disponível na sua conta OpenAI.
-const OPENAI_MODEL = process.env.OPENAI_MODEL || "gpt-6.2-sol";
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
+// Modelo rápido e gratuito/econômico no Google AI Studio
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const ALLOWED_ORIGINS = new Set([
   "https://augusto-w7em.onrender.com",
   "http://localhost:3000",
@@ -44,17 +45,24 @@ function clientKey(req) {
 
 function readJson(req) {
   return new Promise((resolve, reject) => {
-    let body = "";
+    const chunks = [];
+    let totalBytes = 0;
     req.on("data", chunk => {
-      body += chunk;
-      if (Buffer.byteLength(body) > MAX_BODY) {
+      totalBytes += chunk.length;
+      if (totalBytes > MAX_BODY) {
         reject(new Error("PAYLOAD_TOO_LARGE"));
         req.destroy();
+        return;
       }
+      chunks.push(chunk);
     });
     req.on("end", () => {
-      try { resolve(JSON.parse(body || "{}")); }
-      catch { reject(new Error("INVALID_JSON")); }
+      try {
+        const body = Buffer.concat(chunks).toString("utf8");
+        resolve(JSON.parse(body || "{}"));
+      } catch {
+        reject(new Error("INVALID_JSON"));
+      }
     });
     req.on("error", reject);
   });
@@ -77,18 +85,12 @@ function rateAllowed(key) {
   return entry.count <= RATE_LIMIT;
 }
 
-function extractText(data) {
-  if (typeof data.output_text === "string" && data.output_text.trim()) {
-    return data.output_text.trim();
-  }
-  const parts = [];
-  for (const item of data.output || []) {
-    if (item.type !== "message") continue;
-    for (const content of item.content || []) {
-      if (content.type === "output_text" && content.text) parts.push(content.text);
-    }
-  }
-  return parts.join("\n").trim();
+function extractGeminiText(data) {
+  const parts = data?.candidates?.[0]?.content?.parts || [];
+  return parts
+    .map(part => (typeof part.text === "string" ? part.text : ""))
+    .join("\n")
+    .trim();
 }
 
 const server = http.createServer(async (req, res) => {
@@ -113,10 +115,10 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && path === "/api/health") {
     return send(res, 200, {
       ok: true,
-      service: "augusto-gpt-api",
-      provider: "openai",
-      configured: Boolean(OPENAI_API_KEY),
-      model: OPENAI_MODEL
+      service: "augusto-gemini-api",
+      provider: "gemini",
+      configured: Boolean(GEMINI_API_KEY),
+      model: GEMINI_MODEL
     }, origin);
   }
 
@@ -130,9 +132,9 @@ const server = http.createServer(async (req, res) => {
     }, origin);
   }
 
-  if (!OPENAI_API_KEY) {
+  if (!GEMINI_API_KEY) {
     return send(res, 503, {
-      error: "Backend publicado, mas OPENAI_API_KEY ainda não foi configurada no Render."
+      error: "Backend publicado, mas GEMINI_API_KEY ainda não foi configurada no Render."
     }, origin);
   }
 
@@ -165,44 +167,53 @@ const server = http.createServer(async (req, res) => {
     "Lançamentos de caixa: " + Number(summary.caixa || 0)
   ].join("\n");
 
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent`;
+
   try {
-    const upstream = await fetch("https://api.openai.com/v1/responses", {
+    const upstream = await fetch(endpoint, {
       method: "POST",
       headers: {
-        "Authorization": "Bearer " + OPENAI_API_KEY,
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "x-goog-api-key": GEMINI_API_KEY
       },
       body: JSON.stringify({
-        model: OPENAI_MODEL,
-        instructions: SYSTEM_INSTRUCTIONS,
-        input: contextText + "\n\nMensagem do usuário:\n" + message,
-        max_output_tokens: 700
+        systemInstruction: {
+          parts: [{ text: SYSTEM_INSTRUCTIONS }]
+        },
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: contextText + "\n\nMensagem do usuário:\n" + message }]
+          }
+        ],
+        generationConfig: {
+          maxOutputTokens: 700
+        }
       }),
       signal: AbortSignal.timeout(45_000)
     });
 
     const data = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      console.error("OpenAI API status:", upstream.status,
-        "request_id:", upstream.headers.get("x-request-id") || "n/a");
+      console.error("Gemini API status:", upstream.status, data?.error?.message || "");
       return send(res, 502, {
-        error: "A OpenAI não concluiu a resposta. Verifique o modelo e a configuração da API."
+        error: "O Gemini não concluiu a resposta. Verifique o modelo e a GEMINI_API_KEY no Render."
       }, origin);
     }
 
-    const reply = extractText(data);
+    const reply = extractGeminiText(data);
     if (!reply) {
-      return send(res, 502, { error: "A OpenAI retornou uma resposta vazia." }, origin);
+      return send(res, 502, { error: "O Gemini retornou uma resposta vazia." }, origin);
     }
-    return send(res, 200, { reply, model: OPENAI_MODEL }, origin);
+    return send(res, 200, { reply, model: GEMINI_MODEL }, origin);
   } catch (error) {
-    console.error("Falha na chamada à OpenAI:", error.name || "Error");
+    console.error("Falha na chamada ao Gemini:", error.name || "Error");
     return send(res, 502, {
-      error: "Não foi possível conectar à OpenAI neste momento."
+      error: "Não foi possível conectar ao Gemini neste momento."
     }, origin);
   }
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log("Augusto GPT API listening on port " + PORT);
+  console.log("Augusto Gemini API listening on port " + PORT);
 });
