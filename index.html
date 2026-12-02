@@ -6,13 +6,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#071426">
-
     <meta name="description" content="Augusto - Sistema Inteligente Neumann AI">
 
     <title>Augusto | NEUMANN AI</title>
 
     <link rel="stylesheet" href="./style.css">
-
 </head>
 
 <body>
@@ -23,27 +21,17 @@
     <header class="app-header">
 
         <div class="brand">
-
             <div class="brand-icon">A</div>
 
             <div>
                 <h1>AUGUSTO</h1>
                 <span>NEUMANN AI</span>
             </div>
-
         </div>
 
         <div class="connection-status">
-
-            <span
-                id="connection-indicator"
-                data-status="checking">
-            </span>
-
-            <span id="connection-text">
-                Verificando conexão...
-            </span>
-
+            <span id="connection-indicator" data-status="checking"></span>
+            <span id="connection-text">Verificando conexão...</span>
         </div>
 
     </header>
@@ -52,41 +40,15 @@
     <!-- MENU PRINCIPAL -->
     <nav class="main-menu" aria-label="Menu principal">
 
-        <button type="button" data-page="inicio">
-            Início
-        </button>
-
-        <button type="button" data-page="cerebro">
-            Augusto IA
-        </button>
-
-        <button type="button" data-page="atendimento">
-            Atendimentos
-        </button>
-
-        <button type="button" data-page="clientes">
-            Clientes
-        </button>
-
-        <button type="button" data-page="veiculos">
-            Veículos
-        </button>
-
-        <button type="button" data-page="orcamentos">
-            Orçamentos
-        </button>
-
-        <button type="button" data-page="os">
-            Ordens de Serviço
-        </button>
-
-        <button type="button" data-page="caixa">
-            Caixa
-        </button>
-
-        <button type="button" data-page="configuracoes">
-            Configurações
-        </button>
+        <button type="button" data-page="inicio">Início</button>
+        <button type="button" data-page="cerebro">Augusto IA</button>
+        <button type="button" data-page="atendimento">Atendimentos</button>
+        <button type="button" data-page="clientes">Clientes</button>
+        <button type="button" data-page="veiculos">Veículos</button>
+        <button type="button" data-page="orcamentos">Orçamentos</button>
+        <button type="button" data-page="os">Ordens de Serviço</button>
+        <button type="button" data-page="caixa">Caixa</button>
+        <button type="button" data-page="configuracoes">Configurações</button>
 
     </nav>
 
@@ -181,7 +143,6 @@
         </section>
 
 
-
         <!-- AUGUSTO IA -->
         <section id="cerebro" class="page">
 
@@ -192,13 +153,14 @@
                 inteligente da Neumann.
             </p>
 
-            <!-- STATUS DO GEMINI -->
-            <div id="ai-status">
+
+            <!-- STATUS GEMINI -->
+            <div id="ai-status" aria-live="polite">
                 Conectando ao servidor Gemini...
             </div>
 
 
-            <!-- ÁREA DO CHAT -->
+            <!-- CHAT -->
             <div class="chat-container">
 
                 <div
@@ -225,6 +187,9 @@
                 <!-- CONTROLES DE VOZ -->
                 <div class="voice-controls">
 
+                    <h3>Comandos de voz</h3>
+
+                    <!-- MICROFONE -->
                     <button
                         type="button"
                         id="mic-button"
@@ -234,17 +199,7 @@
 
                     </button>
 
-                    <label for="voice-enabled">
-
-                        <input
-                            type="checkbox"
-                            id="voice-enabled"
-                            checked>
-
-                        Ouvir respostas do Augusto
-
-                    </label>
-
+                    <!-- STATUS DA VOZ -->
                     <div
                         id="voice-status"
                         aria-live="polite">
@@ -253,20 +208,30 @@
 
                     </div>
 
+                    <!-- OUVIR RESPOSTA -->
+                    <button
+                        type="button"
+                        id="speak-response"
+                        aria-label="Ouvir resposta de Augusto">
+
+                        🔊 OUVIR AUGUSTO
+
+                    </button>
+
                 </div>
 
 
-                <!-- FORMULÁRIO DO CHAT -->
+                <!-- FORMULÁRIO DE MENSAGEM -->
                 <form id="chat-form">
 
                     <label for="chat-input">
-                        Sua mensagem
+                        Texto reconhecido ou mensagem escrita
                     </label>
 
                     <textarea
                         id="chat-input"
-                        placeholder="Digite ou fale sua mensagem..."
-                        rows="3"
+                        placeholder="Fale pelo microfone ou digite sua mensagem..."
+                        rows="4"
                         required>
                     </textarea>
 
@@ -274,7 +239,7 @@
                         type="submit"
                         id="send-message">
 
-                        Enviar mensagem
+                        ENVIAR MENSAGEM
 
                     </button>
 
@@ -283,7 +248,6 @@
             </div>
 
         </section>
-
 
 
         <!-- ATENDIMENTOS -->
@@ -300,7 +264,6 @@
         </section>
 
 
-
         <!-- CLIENTES -->
         <section id="clientes" class="page">
 
@@ -313,7 +276,6 @@
             <div id="clientes-content"></div>
 
         </section>
-
 
 
         <!-- VEÍCULOS -->
@@ -330,7 +292,6 @@
         </section>
 
 
-
         <!-- ORÇAMENTOS -->
         <section id="orcamentos" class="page">
 
@@ -343,7 +304,6 @@
             <div id="orcamentos-content"></div>
 
         </section>
-
 
 
         <!-- ORDENS DE SERVIÇO -->
@@ -360,7 +320,6 @@
         </section>
 
 
-
         <!-- CAIXA -->
         <section id="caixa" class="page">
 
@@ -373,7 +332,6 @@
             <div id="caixa-content"></div>
 
         </section>
-
 
 
         <!-- CONFIGURAÇÕES -->
@@ -402,10 +360,9 @@
 
             </button>
 
-            <div id="settings-status"></div>
+            <div id="settings-status" aria-live="polite"></div>
 
         </section>
-
 
     </main>
 
