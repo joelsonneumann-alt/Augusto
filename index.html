@@ -12,6 +12,7 @@
     <title>Augusto | NEUMANN AI</title>
 
     <link rel="stylesheet" href="./style.css">
+
 </head>
 
 <body>
@@ -22,20 +23,27 @@
     <header class="app-header">
 
         <div class="brand">
+
             <div class="brand-icon">A</div>
 
             <div>
                 <h1>AUGUSTO</h1>
                 <span>NEUMANN AI</span>
             </div>
+
         </div>
 
         <div class="connection-status">
-            <span id="connection-indicator"
-                  data-status="checking"></span>
+
+            <span
+                id="connection-indicator"
+                data-status="checking">
+            </span>
+
             <span id="connection-text">
                 Verificando conexão...
             </span>
+
         </div>
 
     </header>
@@ -44,23 +52,41 @@
     <!-- MENU PRINCIPAL -->
     <nav class="main-menu" aria-label="Menu principal">
 
-        <button data-page="inicio">Início</button>
+        <button type="button" data-page="inicio">
+            Início
+        </button>
 
-        <button data-page="cerebro">Augusto IA</button>
+        <button type="button" data-page="cerebro">
+            Augusto IA
+        </button>
 
-        <button data-page="atendimento">Atendimentos</button>
+        <button type="button" data-page="atendimento">
+            Atendimentos
+        </button>
 
-        <button data-page="clientes">Clientes</button>
+        <button type="button" data-page="clientes">
+            Clientes
+        </button>
 
-        <button data-page="veiculos">Veículos</button>
+        <button type="button" data-page="veiculos">
+            Veículos
+        </button>
 
-        <button data-page="orcamentos">Orçamentos</button>
+        <button type="button" data-page="orcamentos">
+            Orçamentos
+        </button>
 
-        <button data-page="os">Ordens de Serviço</button>
+        <button type="button" data-page="os">
+            Ordens de Serviço
+        </button>
 
-        <button data-page="caixa">Caixa</button>
+        <button type="button" data-page="caixa">
+            Caixa
+        </button>
 
-        <button data-page="configuracoes">Configurações</button>
+        <button type="button" data-page="configuracoes">
+            Configurações
+        </button>
 
     </nav>
 
@@ -79,8 +105,6 @@
                 da Neumann Renovadora de Veículos.
             </p>
 
-
-            <!-- ACESSO AO AUGUSTO -->
             <div class="dashboard-card">
 
                 <h3>Assistente Inteligente</h3>
@@ -89,7 +113,8 @@
 
                 <p>
                     Estou pronto para ajudar nos atendimentos,
-                    veículos, orçamentos e serviços da Neumann.
+                    clientes, veículos, orçamentos e serviços
+                    da Neumann.
                 </p>
 
                 <button
@@ -157,24 +182,29 @@
 
 
 
-        <!-- CÉREBRO / CHAT -->
+        <!-- AUGUSTO IA -->
         <section id="cerebro" class="page">
 
             <h2>Augusto — Inteligência Artificial</h2>
 
             <p>
-                Converse diretamente com o assistente
+                Converse por texto ou voz com o assistente
                 inteligente da Neumann.
             </p>
 
+            <!-- STATUS DO GEMINI -->
             <div id="ai-status">
                 Conectando ao servidor Gemini...
             </div>
 
 
+            <!-- ÁREA DO CHAT -->
             <div class="chat-container">
 
-                <div id="chat-messages">
+                <div
+                    id="chat-messages"
+                    aria-live="polite"
+                    aria-label="Conversa com Augusto">
 
                     <div class="chat-message assistant">
 
@@ -192,11 +222,51 @@
                 </div>
 
 
+                <!-- CONTROLES DE VOZ -->
+                <div class="voice-controls">
+
+                    <button
+                        type="button"
+                        id="mic-button"
+                        aria-label="Falar com Augusto">
+
+                        🎤 FALAR COM AUGUSTO
+
+                    </button>
+
+                    <label for="voice-enabled">
+
+                        <input
+                            type="checkbox"
+                            id="voice-enabled"
+                            checked>
+
+                        Ouvir respostas do Augusto
+
+                    </label>
+
+                    <div
+                        id="voice-status"
+                        aria-live="polite">
+
+                        Voz pronta para uso.
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORMULÁRIO DO CHAT -->
                 <form id="chat-form">
+
+                    <label for="chat-input">
+                        Sua mensagem
+                    </label>
 
                     <textarea
                         id="chat-input"
-                        placeholder="Digite sua mensagem para Augusto..."
+                        placeholder="Digite ou fale sua mensagem..."
+                        rows="3"
                         required>
                     </textarea>
 
