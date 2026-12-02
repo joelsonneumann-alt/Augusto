@@ -13,10 +13,12 @@ const http = require("node:http");
 const PORT = Number(process.env.PORT || 10000);
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
-// Configure FRONTEND_URL no Render.
-// Aceita vários endereços separados por vírgula.
+// Modelo atualizado
+const GEMINI_MODEL =
+    process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+
+// Endereços autorizados
 const ALLOWED_ORIGINS = new Set([
     "https://augusto-w7em.onrender.com",
     "http://localhost:3000",
@@ -72,7 +74,7 @@ function send(res, status, data, origin) {
         "Cache-Control": "no-store"
     };
 
-    if (origin) {
+    if (origin && ALLOWED_ORIGINS.has(origin)) {
         headers["Access-Control-Allow-Origin"] = origin;
         headers["Vary"] = "Origin";
     }
@@ -121,9 +123,7 @@ function handleOptions(req, res) {
 ========================================== */
 
 function clientKey(req) {
-    return (
-        req.socket.remoteAddress || "unknown"
-    );
+    return req.socket.remoteAddress || "unknown";
 }
 
 /* ==========================================
@@ -148,9 +148,9 @@ function rateAllowed(key) {
     requests.set(key, entry);
 
     if (requests.size > 5000) {
-        for (const [key, value] of requests) {
+        for (const [storedKey, value] of requests) {
             if (now - value.start > RATE_WINDOW_MS) {
-                requests.delete(key);
+                requests.delete(storedKey);
             }
         }
     }
@@ -195,9 +195,7 @@ function extractGeminiText(data) {
 
     return parts
         .map(part =>
-            typeof part.text === "string"
-                ? part.text
-                : ""
+            typeof part.text === "string" ? part.text : ""
         )
         .join("\n")
         .trim();
@@ -219,7 +217,11 @@ function safeCount(value) {
    CONEXÃO COM GOOGLE GEMINI
 ========================================== */
 
-async function askGemini(message, summary) {
+async function askGemini(message, summary = {}) {
+    if (!GEMINI_API_KEY) {
+        throw new Error("MISSING_API_KEY");
+    }
+
     const endpoint =
         "https://generativelanguage.googleapis.com/v1beta/models/" +
         encodeURIComponent(GEMINI_MODEL) +
@@ -272,13 +274,18 @@ async function askGemini(message, summary) {
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
+        const googleMessage =
+            data?.error?.message || "Erro desconhecido";
+
         console.error(
             "Gemini HTTP:",
             response.status,
-            data?.error?.message || "Erro desconhecido"
+            googleMessage
         );
 
-        throw new Error("GEMINI_API_ERROR");
+        const error = new Error("GEMINI_API_ERROR");
+        error.status = response.status;
+        throw error;
     }
 
     const reply = extractGeminiText(data);
@@ -295,7 +302,6 @@ async function askGemini(message, summary) {
 ========================================== */
 
 const server = http.createServer(async (req, res) => {
-
     const origin = req.headers.origin || "";
 
     if (!corsAllowed(origin)) {
@@ -315,7 +321,7 @@ const server = http.createServer(async (req, res) => {
     ).pathname;
 
     /* ======================================
-       TESTE DE SAÚDE
+       DIAGNÓSTICO DA API
     ====================================== */
 
     if (req.method === "GET" && path === "/api/health") {
@@ -324,12 +330,20 @@ const server = http.createServer(async (req, res) => {
             service: "augusto-gemini-api",
             provider: "gemini",
             configured: Boolean(GEMINI_API_KEY),
-            model: GEMINI_MODEL
+            model: GEMINI_MODEL,
+            server: "online",
+            generationTested: false,
+            status: GEMINI_API_KEY
+                ? "ready_for_generation_test"
+                : "missing_api_key",
+            message: GEMINI_API_KEY
+                ? "Servidor online e chave configurada. A geração ainda precisa ser testada."
+                : "Chave Gemini não configurada."
         }, origin);
     }
 
     /* ======================================
-       ROTA DE ATENDIMENTO
+       ROTA DO ASSISTENTE
     ====================================== */
 
     if (
@@ -348,16 +362,18 @@ const server = http.createServer(async (req, res) => {
 
     if (!rateAllowed(clientKey(req))) {
         return send(res, 429, {
+            ok: false,
             error: "Limite de solicitações atingido. Aguarde."
         }, origin);
     }
 
     /* ======================================
-       VERIFICAR CHAVE GEMINI
+       VERIFICAR CHAVE
     ====================================== */
 
     if (!GEMINI_API_KEY) {
         return send(res, 503, {
+            ok: false,
             error: "GEMINI_API_KEY não configurada no Render."
         }, origin);
     }
@@ -377,6 +393,7 @@ const server = http.createServer(async (req, res) => {
                 : 400;
 
         return send(res, status, {
+            ok: false,
             error: status === 413
                 ? "Mensagem muito grande."
                 : "JSON inválido."
@@ -390,12 +407,14 @@ const server = http.createServer(async (req, res) => {
 
     if (!message) {
         return send(res, 400, {
+            ok: false,
             error: "Escreva uma mensagem para Augusto."
         }, origin);
     }
 
     if (message.length > 6000) {
         return send(res, 413, {
+            ok: false,
             error: "Mensagem ultrapassa o limite permitido."
         }, origin);
     }
@@ -426,13 +445,36 @@ const server = http.createServer(async (req, res) => {
             error.message
         );
 
-        const errorMessage =
-            error.message === "GEMINI_API_ERROR"
-                ? "O Gemini não conseguiu processar a mensagem. Confira o modelo e a chave no Render."
-                : "Não foi possível obter uma resposta do Gemini.";
+        let errorMessage =
+            "Não foi possível obter uma resposta do Gemini.";
+
+        if (error.message === "GEMINI_API_ERROR") {
+            if (error.status === 400 || error.status === 404) {
+                errorMessage =
+                    "O modelo Gemini configurado não está disponível ou a solicitação foi recusada. Confira o modelo no Render.";
+            } else if (error.status === 401 || error.status === 403) {
+                errorMessage =
+                    "A chave Gemini foi recusada. Verifique a chave e as permissões no Google AI Studio.";
+            } else if (error.status === 429) {
+                errorMessage =
+                    "Limite de uso do Gemini atingido. Aguarde e tente novamente.";
+            }
+        }
+
+        if (error.message === "MISSING_API_KEY") {
+            errorMessage =
+                "A chave Gemini não está configurada.";
+        }
+
+        if (error.name === "TimeoutError") {
+            errorMessage =
+                "O Gemini demorou demais para responder. Tente novamente.";
+        }
 
         return send(res, 502, {
             ok: false,
+            provider: "gemini",
+            model: GEMINI_MODEL,
             error: errorMessage
         }, origin);
     }
