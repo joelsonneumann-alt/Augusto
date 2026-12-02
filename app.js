@@ -11,7 +11,6 @@
 
 const STORE_KEY = "augusto_neumann_v5";
 const CONFIG_KEY = "augusto_neumann_config_v5";
-
 const DEFAULT_SERVER = "https://augusto-gpt-api.onrender.com";
 
 const emptyState = () => ({
@@ -28,7 +27,7 @@ let config = loadConfig();
 
 let recognition = null;
 let isListening = false;
-
+let lastAssistantReply = "";
 
 /* ==========================================
    ESTRUTURA DOS CADASTROS
@@ -112,7 +111,6 @@ const MODULES = {
     }
 };
 
-
 /* ==========================================
    ARMAZENAMENTO
 ========================================== */
@@ -127,7 +125,6 @@ function loadState() {
             ...emptyState(),
             ...JSON.parse(saved)
         };
-
     } catch (error) {
         console.error("Erro ao carregar dados:", error);
         return emptyState();
@@ -146,10 +143,11 @@ function saveState() {
 
 function loadConfig() {
     try {
-        return JSON.parse(localStorage.getItem(CONFIG_KEY)) || {
-            serverUrl: DEFAULT_SERVER
+        return {
+            serverUrl: DEFAULT_SERVER,
+            ...(JSON.parse(localStorage.getItem(CONFIG_KEY)) || {})
         };
-    } catch {
+    } catch (error) {
         return { serverUrl: DEFAULT_SERVER };
     }
 }
@@ -158,6 +156,13 @@ function getServerUrl() {
     return (config.serverUrl || DEFAULT_SERVER).replace(/\/+$/, "");
 }
 
+function persistConfig() {
+    try {
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+    } catch (error) {
+        console.error("Erro ao salvar configuração:", error);
+    }
+}
 
 /* ==========================================
    ELEMENTOS E SEGURANÇA
@@ -185,7 +190,6 @@ function setConnection(status, message) {
     if (text) text.textContent = message;
 }
 
-
 /* ==========================================
    NAVEGAÇÃO
 ========================================== */
@@ -206,14 +210,15 @@ function navigateTo(pageId) {
         const active = button.dataset.page === pageId;
 
         button.classList.toggle("active", active);
-        button.setAttribute(
-            "aria-current",
-            active ? "page" : "false"
-        );
+        button.setAttribute("aria-current", active ? "page" : "false");
     });
 
     if (MODULES[pageId]) {
         renderModule(pageId);
+    }
+
+    if (pageId === "cerebro") {
+        checkServer();
     }
 }
 
@@ -224,7 +229,6 @@ function initializeNavigation() {
         });
     });
 }
-
 
 /* ==========================================
    PAINEL PRINCIPAL
@@ -243,7 +247,6 @@ function updateDashboard() {
         if (element) element.textContent = value;
     });
 }
-
 
 /* ==========================================
    CADASTROS E GESTÃO
@@ -274,7 +277,7 @@ function renderModule(pageId) {
     const recordsHTML = records.length
         ? records.map(record => `
             <article class="dashboard-card">
-                <h3>${escapeHTML(module.title.slice(0, -1) || module.title)}</h3>
+                <h3>${escapeHTML(module.title)}</h3>
 
                 ${module.fields.map(field => `
                     <p>
@@ -322,6 +325,7 @@ function initializeManagement() {
         if (!module) return;
 
         const formData = new FormData(form);
+
         const record = {
             id: Date.now().toString() + Math.random().toString(16).slice(2),
             criadoEm: new Date().toISOString()
@@ -349,7 +353,9 @@ function initializeManagement() {
         const key = button.dataset.delete;
         const id = button.dataset.id;
 
-        if (!emptyState().hasOwnProperty(key)) return;
+        if (!Object.prototype.hasOwnProperty.call(emptyState(), key)) {
+            return;
+        }
 
         if (!confirm("Deseja realmente excluir este registro?")) {
             return;
@@ -366,7 +372,6 @@ function initializeManagement() {
         if (pageId) renderModule(pageId);
     });
 }
-
 
 /* ==========================================
    CONEXÃO COM RENDER / GEMINI
@@ -391,17 +396,17 @@ async function checkServer() {
         );
 
         if (!response.ok) {
-            throw new Error("Servidor indisponível.");
+            throw new Error(`Servidor respondeu ${response.status}.`);
         }
 
         const data = await response.json();
 
         if (!data.ok || data.provider !== "gemini") {
-            throw new Error("Servidor não confirmou o Gemini.");
+            throw new Error("O servidor não confirmou o Gemini.");
         }
 
         if (data.configured !== true) {
-            throw new Error("Chave Gemini não configurada no Render.");
+            throw new Error("A configuração do Gemini não foi confirmada.");
         }
 
         setConnection("online", "Gemini conectado");
@@ -411,6 +416,8 @@ async function checkServer() {
                 `Augusto conectado ao Gemini (${data.model || "modelo ativo"}).`;
         }
 
+        return true;
+
     } catch (error) {
         console.error("Falha na conexão:", error);
 
@@ -419,9 +426,10 @@ async function checkServer() {
         if (aiStatus) {
             aiStatus.textContent = error.message;
         }
+
+        return false;
     }
 }
-
 
 /* ==========================================
    CONVERSA COM AUGUSTO
@@ -430,7 +438,10 @@ async function checkServer() {
 function addChatMessage(sender, message) {
     const container = getElement("chat-messages");
 
-    if (!container) return;
+    if (!container) {
+        console.warn("Elemento chat-messages não encontrado.");
+        return;
+    }
 
     const bubble = document.createElement("div");
     bubble.className = `chat-message ${sender}`;
@@ -463,11 +474,11 @@ async function sendMessage(message) {
 
     if (!cleanMessage) return;
 
-    addChatMessage("user", cleanMessage);
-
     const button = getElement("send-message");
     const input = getElement("chat-input");
     const status = getElement("ai-status");
+
+    addChatMessage("user", cleanMessage);
 
     if (button) button.disabled = true;
     if (input) input.disabled = true;
@@ -509,30 +520,34 @@ async function sendMessage(message) {
             throw new Error("O Gemini não retornou uma resposta.");
         }
 
-        addChatMessage("assistant", data.reply);
+        lastAssistantReply = String(data.reply);
+
+        addChatMessage("assistant", lastAssistantReply);
+
+        const speakButton = getElement("speak-response");
+        if (speakButton) speakButton.disabled = false;
 
         if (status) {
             status.textContent =
-                `Conectado ao Gemini (${data.model || "modelo ativo"}).`;
+                `Resposta recebida do Gemini (${data.model || "modelo ativo"}).`;
         }
 
         setConnection("online", "Gemini conectado");
 
-        // Falar a resposta quando a opção estiver ativada.
-        speakResponse(data.reply);
+        // A resposta NÃO é falada automaticamente.
 
     } catch (error) {
-        console.error("Erro no atendimento:", error);
+        console.error("Erro na conversa:", error);
 
-        let messageError = error.message;
+        let errorMessage = error.message;
 
         if (error.name === "AbortError") {
-            messageError = "Tempo de resposta excedido. Tente novamente.";
+            errorMessage = "Tempo de resposta excedido. Tente novamente.";
         }
 
         addChatMessage(
             "assistant",
-            "Não consegui concluir sua solicitação: " + messageError
+            "Não consegui concluir sua solicitação: " + errorMessage
         );
 
         if (status) {
@@ -555,7 +570,10 @@ function initializeChat() {
     const form = getElement("chat-form");
     const input = getElement("chat-input");
 
-    if (!form || !input) return;
+    if (!form || !input) {
+        console.warn("Formulário ou campo do chat não encontrado.");
+        return;
+    }
 
     form.addEventListener("submit", async event => {
         event.preventDefault();
@@ -570,70 +588,25 @@ function initializeChat() {
     });
 }
 
-
 /* ==========================================
-   VOZ DE AUGUSTO - RESPOSTA FALADA
+   MICROFONE — FALA PARA TEXTO
 ========================================== */
 
 function setVoiceStatus(message) {
     const status = getElement("voice-status");
 
-    if (status) status.textContent = message;
-}
-
-function speakResponse(message) {
-    const enabled = getElement("voice-enabled");
-
-    if (!enabled || !enabled.checked) return;
-
-    if (!("speechSynthesis" in window)) {
-        setVoiceStatus("Este navegador não oferece voz sintetizada.");
-        return;
+    if (status) {
+        status.textContent = message;
     }
-
-    window.speechSynthesis.cancel();
-
-    const speech = new SpeechSynthesisUtterance(String(message));
-
-    speech.lang = "pt-BR";
-    speech.rate = 1;
-    speech.pitch = 0.9;
-    speech.volume = 1;
-
-    const voices = window.speechSynthesis.getVoices();
-
-    const portugueseVoice = voices.find(voice =>
-        voice.lang.toLowerCase() === "pt-br"
-    );
-
-    if (portugueseVoice) {
-        speech.voice = portugueseVoice;
-    }
-
-    speech.onstart = () => {
-        setVoiceStatus("Augusto está falando...");
-    };
-
-    speech.onend = () => {
-        setVoiceStatus("Resposta concluída.");
-    };
-
-    speech.onerror = () => {
-        setVoiceStatus("Não foi possível reproduzir a voz.");
-    };
-
-    window.speechSynthesis.speak(speech);
 }
-
-
-/* ==========================================
-   VOZ DE AUGUSTO - MICROFONE
-========================================== */
 
 function initializeVoiceRecognition() {
     const micButton = getElement("mic-button");
 
-    if (!micButton) return;
+    if (!micButton) {
+        console.warn("Botão mic-button não encontrado.");
+        return;
+    }
 
     const SpeechRecognition =
         window.SpeechRecognition ||
@@ -641,11 +614,7 @@ function initializeVoiceRecognition() {
 
     if (!SpeechRecognition) {
         micButton.disabled = true;
-
-        setVoiceStatus(
-            "Reconhecimento de voz não disponível neste navegador."
-        );
-
+        setVoiceStatus("Reconhecimento de voz não disponível neste navegador.");
         return;
     }
 
@@ -666,64 +635,137 @@ function initializeVoiceRecognition() {
             recognition.start();
         } catch (error) {
             console.error("Erro ao iniciar microfone:", error);
-            setVoiceStatus("Não foi possível iniciar o microfone.");
+            setVoiceStatus("Não foi possível iniciar o microfone. Tente novamente.");
         }
     });
 
     recognition.onstart = () => {
         isListening = true;
-
         micButton.textContent = "🔴 OUVINDO...";
-        setVoiceStatus("Pode falar. Augusto está ouvindo.");
+        setVoiceStatus("Augusto está ouvindo. Pode falar.");
     };
 
-    recognition.onresult = async event => {
-        const transcript =
-            event.results[0][0].transcript.trim();
-
+    recognition.onresult = event => {
+        const transcript = event.results[0][0].transcript.trim();
         const input = getElement("chat-input");
 
-        if (input) input.value = transcript;
+        if (input) {
+            input.value = transcript;
+            input.focus();
+        }
 
-        setVoiceStatus("Mensagem reconhecida. Enviando ao Gemini...");
+        setVoiceStatus("Texto reconhecido. Revise e clique em ENVIAR MENSAGEM.");
 
-        await sendMessage(transcript);
+        // Importante: não envia automaticamente ao Gemini.
     };
 
     recognition.onerror = event => {
         console.error("Erro de reconhecimento:", event.error);
 
         const messages = {
-            "not-allowed": "Permita o acesso ao microfone no navegador.",
+            "not-allowed": "Permita o acesso ao microfone nas configurações do navegador.",
             "no-speech": "Nenhuma fala foi detectada. Tente novamente.",
             "network": "Falha de rede no reconhecimento de voz.",
-            "audio-capture": "Microfone não encontrado."
+            "audio-capture": "Microfone não encontrado ou indisponível.",
+            "aborted": "Reconhecimento de voz interrompido."
         };
 
         setVoiceStatus(
-            messages[event.error] || "Erro ao reconhecer a voz."
+            messages[event.error] || "Ocorreu um erro no reconhecimento de voz."
         );
     };
 
     recognition.onend = () => {
         isListening = false;
-
         micButton.textContent = "🎤 FALAR COM AUGUSTO";
     };
 }
 
+/* ==========================================
+   LEITURA — TEXTO PARA VOZ
+========================================== */
+
+function speakResponse(message) {
+    const text = String(message || "").trim();
+
+    if (!text) {
+        setVoiceStatus("Ainda não existe resposta para ouvir.");
+        return;
+    }
+
+    if (!("speechSynthesis" in window)) {
+        setVoiceStatus("Este navegador não oferece leitura em voz alta.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.lang = "pt-BR";
+    utterance.rate = 1;
+    utterance.pitch = 0.95;
+    utterance.volume = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const portugueseVoice = voices.find(voice =>
+        voice.lang.toLowerCase() === "pt-br"
+    );
+
+    if (portugueseVoice) {
+        utterance.voice = portugueseVoice;
+    }
+
+    utterance.onstart = () => {
+        setVoiceStatus("Augusto está falando...");
+    };
+
+    utterance.onend = () => {
+        setVoiceStatus("Leitura concluída.");
+    };
+
+    utterance.onerror = event => {
+        console.error("Erro na leitura:", event.error);
+        setVoiceStatus("Não foi possível reproduzir a resposta.");
+    };
+
+    window.speechSynthesis.speak(utterance);
+}
+
+function initializeSpeechOutput() {
+    const speakButton = getElement("speak-response");
+
+    if (!speakButton) {
+        console.warn("Botão speak-response não encontrado.");
+        return;
+    }
+
+    speakButton.disabled = true;
+
+    speakButton.addEventListener("click", () => {
+        if (!lastAssistantReply) {
+            setVoiceStatus("Augusto ainda não respondeu.");
+            return;
+        }
+
+        speakResponse(lastAssistantReply);
+    });
+}
 
 /* ==========================================
-   CONFIGURAÇÕES
+   CONFIGURAÇÕES DO SERVIDOR
 ========================================== */
 
 function showSettingsStatus(message) {
     const element = getElement("settings-status");
 
-    if (element) element.textContent = message;
+    if (element) {
+        element.textContent = message;
+    }
 }
 
-function saveConfig() {
+function saveServerSettings() {
     const input = getElement("server-url");
 
     if (!input) return;
@@ -736,17 +778,11 @@ function saveConfig() {
     }
 
     config.serverUrl = value;
+    persistConfig();
 
-    try {
-        localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+    showSettingsStatus("Endereço do servidor salvo com sucesso.");
 
-        showSettingsStatus("Endereço do servidor salvo.");
-
-        checkServer();
-
-    } catch (error) {
-        showSettingsStatus("Não foi possível salvar a configuração.");
-    }
+    checkServer();
 }
 
 function initializeSettings() {
@@ -758,32 +794,36 @@ function initializeSettings() {
     }
 
     if (button) {
-        button.addEventListener("click", saveConfig);
+        button.addEventListener("click", saveServerSettings);
     }
 }
-
 
 /* ==========================================
    INICIALIZAÇÃO GERAL
 ========================================== */
 
 function initializeAugusto() {
-    console.log("Iniciando Augusto NEUMANN AI...");
+    console.log("Iniciando Augusto — NEUMANN AI...");
 
     initializeNavigation();
     initializeChat();
     initializeVoiceRecognition();
+    initializeSpeechOutput();
     initializeSettings();
     initializeManagement();
 
     updateDashboard();
-
     checkServer();
 
-    console.log("Augusto iniciado com sucesso.");
+    console.log("Augusto iniciado.");
 }
 
-document.addEventListener(
-    "DOMContentLoaded",
-    initializeAugusto
-);
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeAugusto,
+        { once: true }
+    );
+} else {
+    initializeAugusto();
+}
