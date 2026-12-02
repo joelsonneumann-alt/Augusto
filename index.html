@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f4c81" />
-  <title>AUGUSTO — NEUMANN AI</title>
+  <title>Augusto — Projeto 2 | Neumann Renovadora de Veículos</title>
   <style>
     :root {
       --bg-royal: #0f4c81;
@@ -21,17 +20,35 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      background: linear-gradient(180deg, var(--bg-royal) 0%, var(--bg-deep) 28%, var(--bg-deep) 100%);
+      background: radial-gradient(ellipse at 58% -12%, #1456a5 0%, #07162d 44%, #030b18 100%);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 14px 14px 36px;
-      max-width: 480px;
+      padding: 20px 24px 34px 282px;
+      max-width: 1720px;
       margin: 0 auto;
     }
-    .nav-radio { display: none; }
-    .screen { display: none; }
-    /* Navegação robusta: a tela ativa também é controlada por classe JS. */
+    .sidebar {
+      position: fixed; z-index: 20; inset: 0 auto 0 max(0px, calc((100vw - 1720px)/2));
+      width: 260px; padding: 22px 15px; overflow-y: auto;
+      background: linear-gradient(180deg, rgba(3,16,39,.98), rgba(2,9,24,.98));
+      border-right: 1px solid rgba(42,151,255,.45); box-shadow: 8px 0 30px rgba(0,0,0,.28);
+    }
+    .brand { padding: 8px 10px 20px; text-align:center; border-bottom:1px solid rgba(56,189,248,.28); margin-bottom:16px; }
+    .brand-car-svg { width: 140px; height: 32px; margin: 0 auto 2px; display: block; }
+    .brand-mark { font-size:2rem; font-weight:900; font-style:italic; letter-spacing:-1.5px; color:#f8fafc; text-shadow:0 0 18px #168bff; line-height: 1; }
+    .brand-mark span { color:#f59e0b; }
+    .brand small { display:block; color:#dbeafe; font-size:.76rem; font-weight:700; margin-top:4px; letter-spacing: .5px; }
+    .brand em { display:block; color:#fbbf24; font-size:.75rem; margin-top:10px; }
+    .side-link { display:flex; align-items:center; gap:12px; color:#eaf4ff; text-decoration:none; padding:11px 13px; margin:5px 0; border-radius:12px; font-weight:650; cursor:pointer; border:1px solid transparent; transition: .15s ease; }
+    .side-link:hover, .side-link.current { background:linear-gradient(100deg,#f59e0b,#f97316); color:#111827; box-shadow:0 5px 18px #f9731638; }
+    .side-link .ico { width:24px; text-align:center; font-size:1.15rem; }
+    .side-foot { margin-top:24px; padding:14px 8px; text-align:center; border:1px solid #1762a5; border-radius:16px; color:#dbeafe; font-size:.78rem; background: rgba(11, 34, 66, 0.45); }
+    .side-foot .hands { font-size: 1.5rem; margin-bottom: 4px; display: block; }
+
+    .screen { max-width: 1380px; margin: 0 auto; display: none; }
     .screen.active { display: block; }
+    .nav-radio { display: none; }
+
     #nav-home:checked ~ #screen-home { display: block; }
     #nav-atendimento:checked ~ #screen-atendimento { display: block; }
     #nav-orcamento:checked ~ #screen-orcamento { display: block; }
@@ -48,12 +65,24 @@
     #nav-clientes:checked ~ .top-actions .btn-back,
     #nav-config:checked ~ .top-actions .btn-back { visibility: visible; }
 
-    header { text-align: center; padding: 6px 0 14px; }
-    header h1 { font-size: 1.25rem; letter-spacing: 0.6px; font-weight: 800; }
-    header p { font-size: 0.78rem; color: #dbeafe; margin-top: 2px; }
-    .top-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .top-actions { max-width: 1380px; margin: 0 auto 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .top-right-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .clock-pill {
+      background: rgba(10, 26, 51, 0.9);
+      border: 1px solid #1e4b82;
+      color: #dbeafe;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .btn-back, .btn-key {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       cursor: pointer;
@@ -71,21 +100,23 @@
       background: rgba(16, 34, 59, 0.92);
       border: 1px solid var(--orange);
       color: #fed7aa;
-      padding: 8px 11px;
+      padding: 8px 12px;
       border-radius: 10px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
     }
+
     .voice-bar {
+      max-width: 1380px;
+      margin: 0 auto 14px;
       display: flex;
       align-items: center;
       background: var(--card-bg);
       border: 1.5px solid var(--orange);
       border-radius: 14px;
-      padding: 6px 8px 6px 12px;
+      padding: 6px 8px 6px 14px;
       gap: 8px;
-      margin-bottom: 12px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.32);
     }
     .voice-bar input {
       flex: 1;
@@ -113,865 +144,64 @@
     .btn-send { background: #1d4ed8; color: #fff; }
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
 
-    .summary-strip {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-    .summary-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #93c5fd;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-    .summary-item {
-      background: rgba(9, 21, 38, 0.65);
-      padding: 8px 4px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-    .summary-item strong { display: block; font-size: 1.15rem; color: var(--orange); }
-    .summary-item span { font-size: 0.7rem; color: var(--text-muted); }
-
-    .nav-card {
-      display: flex;
-      align-items: center;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
+    /* ================= HERO BANNER DA PÁGINA INICIAL ================= */
+    .hero-banner {
+      position: relative;
+      border-radius: 18px;
       overflow: hidden;
-      margin-bottom: 10px;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
+      border: 1px solid #2575d4;
+      background:
+        radial-gradient(circle at 48% 35%, rgba(29, 130, 245, 0.42) 0%, rgba(7, 25, 56, 0.92) 62%, rgba(4, 14, 34, 0.98) 100%);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.42);
+      padding: 20px 24px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr 1fr;
+      align-items: center;
+      gap: 16px;
     }
-    .nav-badge {
-      width: 54px;
-      align-self: stretch;
-      background: var(--orange);
-      color: #fff;
+    .hero-left { z-index: 2; }
+    .hero-logo-wrap { max-width: 260px; }
+    .hero-tagline {
+      color: #f8fafc;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 6px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .hero-center {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
-      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
     }
-    .nav-content { flex: 1; padding: 13px 12px; }
-    .nav-content h3 { font-size: 0.96rem; font-weight: 700; }
-    .nav-content p { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
-    .nav-right {
-      padding: 0 14px;
+    .car-showcase {
+      width: 100%;
+      max-width: 340px;
+      filter: drop-shadow(0 12px 18px rgba(0, 120, 255, 0.45));
+    }
+    .hero-right {
+      text-align: right;
+      z-index: 2;
       display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--orange);
-      font-weight: 800;
-      font-size: 1.1rem;
+      flex-direction: column;
+      align-items: flex-end;
     }
-
-    .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2px; }
-    .mini-card {
-      display: block;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-left: 5px solid var(--orange);
-      border-radius: 14px;
-      padding: 12px;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .mini-card h4 { font-size: 0.88rem; margin-top: 6px; }
-    .mini-card p { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
-
-    .panel {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 12px;
-    }
-    .panel h2 { font-size: 1rem; margin-bottom: 8px; color: #f8fafc; }
-    .panel label { display: block; font-size: 0.76rem; color: #93c5fd; margin: 8px 0 4px; font-weight: 600; }
-    .panel input, .panel textarea, .panel select {
-      width: 100%;
-      background: #091526;
-      border: 1px solid #274973;
-      color: #fff;
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 0.86rem;
-    }
-    .panel textarea { min-height: 78px; resize: vertical; }
-    .btn-primary {
-      width: 100%;
-      background: var(--orange);
-      color: #fff;
-      border: none;
-      border-radius: 11px;
-      padding: 11px;
-      font-weight: 700;
+    .hero-welcome {
       font-size: 0.9rem;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-    .btn-secondary {
-      background: #1e3a5f;
-      color: #e2e8f0;
-      border: 1px solid #3b669c;
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip {
-      background: var(--orange-soft);
-      border: 1px solid rgba(245,130,32,0.45);
-      color: #fed7aa;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-    .list-item {
-      background: #091526;
-      border: 1px solid #1e3a5f;
-      border-radius: 11px;
-      padding: 10px;
-      margin-top: 8px;
-      font-size: 0.82rem;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--orange-soft);
-      color: #fdba74;
-      border: 1px solid rgba(245,130,32,0.4);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.7rem;
       font-weight: 700;
-      margin-top: 4px;
-    }
-    .confirm-box {
-      background: #0b2239;
-      border: 1.5px solid var(--orange);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      display: none;
-    }
-    .confirm-box.show { display: block; }
-    .confirm-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .confirm-actions button { flex: 1; padding: 9px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; }
-    .btn-ok { background: var(--green); color: #fff; }
-    .btn-cancel { background: #334155; color: #fff; }
-    .ai-output {
-      white-space: pre-wrap;
-      background: #091526;
-      border: 1px solid #274973;
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 0.83rem;
-      line-height: 1.42;
-      margin-top: 10px;
       color: #e2e8f0;
     }
-    .backup-status {
-      font-size: 0.75rem;
-      color: #93c5fd;
-      margin-top: 6px;
-      line-height: 1.35;
+    .hero-name {
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      text-shadow: 0 3px 14px rgba(0,0,0,0.55);
+      margin: 2px 0 8px;
     }
-    footer { text-align: center; font-size: 0.72rem; color: var(--text-muted); margin-top: 16px; }
-  </style>
-</head>
-<body>
-
-  <input type="radio" name="screen_nav" id="nav-home" class="nav-radio" checked />
-  <input type="radio" name="screen_nav" id="nav-atendimento" class="nav-radio" />
-  <input type="radio" name="screen_nav" id="nav-orcamento" class="nav-radio" />
-  <input type="radio" name="screen_nav" id="nav-os" class="nav-radio" />
-  <input type="radio" name="screen_nav" id="nav-cerebro" class="nav-radio" />
-  <input type="radio" name="screen_nav" id="nav-clientes" class="nav-radio" />
-  <input type="radio" name="screen_nav" id="nav-config" class="nav-radio" />
-
-  <header>
-    <h1>AUGUSTO — NEUMANN AI</h1>
-    <p>Assistente Executivo Virtual • Neumann Renovadora de Veículos</p>
-  </header>
-
-  <div class="top-actions">
-    <label for="nav-home" class="btn-back" onclick="openScreen('home')">← Início</label>
-    <label for="nav-config" class="btn-key" onclick="openScreen('config')">🔑 Chave Gemini</label>
-  </div>
-
-  <div class="voice-bar">
-    <input id="globalInput" type="text" placeholder="Fale ou digite o que precisa fazer..." />
-    <button class="icon-btn btn-mic" id="micBtn" title="Falar" onclick="toggleVoice()">🎙️</button>
-    <button class="icon-btn btn-send" title="Enviar" onclick="handleCommand()">➤</button>
-  </div>
-
-  <div class="confirm-box" id="confirmBox">
-    <div style="font-size:0.8rem;font-weight:700;color:#fdba74;">⚠️ CONFIRMAR AÇÃO DO AUGUSTO</div>
-    <div id="confirmText" style="font-size:0.84rem;margin-top:6px;line-height:1.4;"></div>
-    <div class="confirm-actions">
-      <button class="btn-ok" onclick="confirmPendingAction()">Confirmar</button>
-      <button class="btn-cancel" onclick="cancelPendingAction()">Corrigir / Cancelar</button>
-    </div>
-  </div>
-
-  <!-- TELA INICIAL -->
-  <section id="screen-home" class="screen">
-    <div class="summary-strip">
-      <div class="summary-title">
-        <span>Resumo da Oficina</span>
-        <span id="caixaResumoTopo" style="color:#fdba74;">Saldo: R$ 0,00</span>
-      </div>
-      <div class="summary-grid">
-        <div class="summary-item"><strong id="cntAtend">0</strong><span>Atendimentos</span></div>
-        <div class="summary-item"><strong id="cntOrc">0</strong><span>Orçamentos</span></div>
-        <div class="summary-item"><strong id="cntOS">0</strong><span>OS Ativas</span></div>
-      </div>
-    </div>
-
-    <label for="nav-atendimento" class="nav-card" onclick="openScreen('atendimento')">
-      <div class="nav-badge">💬</div>
-      <div class="nav-content">
-        <h3>1. Atendimento & WhatsApp</h3>
-        <p>Triagem de mensagens, pedidos de foto e rascunhos cordiais</p>
-      </div>
-      <div class="nav-right"><span id="badgeAtend">0</span> <span>»</span></div>
-    </label>
-
-    <label for="nav-orcamento" class="nav-card" onclick="openScreen('orcamento')">
-      <div class="nav-badge">🔧</div>
-      <div class="nav-content">
-        <h3>2. Orçamento & Peças</h3>
-        <p>Separação de peças e mão de obra, aguardando aprovação</p>
-      </div>
-      <div class="nav-right"><span id="badgeOrc">0</span> <span>»</span></div>
-    </label>
-
-    <label for="nav-os" class="nav-card" onclick="openScreen('os')">
-      <div class="nav-badge">📋</div>
-      <div class="nav-content">
-        <h3>3. Ordens de Serviço / OS</h3>
-        <p>Spotter Cyborg, preparação, pintura e entrega</p>
-      </div>
-      <div class="nav-right"><span id="badgeOS">0</span> <span>»</span></div>
-    </label>
-
-    <div class="bottom-grid">
-      <label for="nav-cerebro" class="mini-card" onclick="openScreen('cerebro')">
-        <div style="font-size:1.25rem;">🧠</div>
-        <h4>Cérebro Augusto</h4>
-        <p>Comandos, caixa semanal e marketing</p>
-      </label>
-      <label for="nav-clientes" class="mini-card" onclick="openScreen('clientes')">
-        <div style="font-size:1.25rem;">👥</div>
-        <h4>Clientes & Caixa</h4>
-        <p>Cadastros, fornecedores e acerto</p>
-      </label>
-    </div>
-  </section>
-
-  <!-- TELA 1: ATENDIMENTO -->
-  <section id="screen-atendimento" class="screen">
-    <div class="panel">
-      <h2>💬 1. Atendimento & WhatsApp</h2>
-      <label>Cole a mensagem recebida do cliente</label>
-      <textarea id="msgCliente" placeholder="Ex.: Oi, bati a lateral do Corsa, quanto fica para arrumar?"></textarea>
-      <button class="btn-primary" onclick="gerarRespostaAtendimento()">Preparar Triagem e Resposta</button>
-      <div id="respAtendimento" class="ai-output" style="display:none;"></div>
-    </div>
-    <div class="panel">
-      <h2>Histórico de Atendimentos</h2>
-      <div id="listaAtendimentos"></div>
-    </div>
-  </section>
-
-  <!-- TELA 2: ORÇAMENTO -->
-  <section id="screen-orcamento" class="screen">
-    <div class="panel">
-      <h2>🔧 2. Orçamento & Peças (Aguardando Aprovação)</h2>
-      <label>Cliente e Veículo</label>
-      <input id="orcVeiculo" placeholder="Ex.: Carlos — Corsa Vermelho 2012" />
-      <label>Peças / Insumos (separados)</label>
-      <textarea id="orcPecas" placeholder="Ex.: Para-lama dianteiro esquerdo, tinta poliéster, verniz"></textarea>
-      <label>Serviços / Mão de Obra (Funilaria, Spotter Cyborg, Pintura)</label>
-      <textarea id="orcServicos" placeholder="Ex.: Desamassamento com Spotter Cyborg, preparação e pintura"></textarea>
-      <button class="btn-primary" onclick="salvarOrcamento()">Salvar Rascunho de Orçamento</button>
-      <button class="btn-secondary" onclick="revisarOrcamentoIA()">Revisar com Augusto (IA)</button>
-      <div id="respOrcamento" class="ai-output" style="display:none;"></div>
-    </div>
-    <div class="panel">
-      <h2>Orçamentos Registrados</h2>
-      <div id="listaOrcamentos"></div>
-    </div>
-  </section>
-
-  <!-- TELA 3: ORDENS DE SERVIÇO -->
-  <section id="screen-os" class="screen">
-    <div class="panel">
-      <h2>📋 3. Ordens de Serviço (OS)</h2>
-      <label>Cliente e Veículo</label>
-      <input id="osVeiculo" placeholder="Ex.: Fusca Branco — João" />
-      <label>Etapa Atual na Oficina</label>
-      <select id="osEtapa">
-        <option value="Triagem / Orçamento">Triagem / Orçamento</option>
-        <option value="Funilaria / Spotter Cyborg">Funilaria / Spotter Cyborg</option>
-        <option value="Preparação">Preparação</option>
-        <option value="Pintura">Pintura</option>
-        <option value="Polimento / Pronto">Polimento / Pronto</option>
-      </select>
-      <button class="btn-primary" onclick="salvarOS()">Adicionar / Atualizar OS</button>
-    </div>
-    <div class="panel">
-      <h2>Veículos na Oficina</h2>
-      <div id="listaOS"></div>
-    </div>
-  </section>
-
-  <!-- TELA 4: CÉREBRO AUGUSTO -->
-  <section id="screen-cerebro" class="screen">
-    <div class="panel">
-      <h2>🧠 Cérebro Augusto — Central de Comandos</h2>
-      <p style="font-size:0.78rem;color:#94a3b8;">Autonomia supervisionada ativa: nunca inventa preços ou prazos e pede aprovação antes de alterar dados.</p>
-      <div class="chip-row">
-        <span class="chip" onclick="usarExemplo('Cadastra cliente Marcos Silva, telefone 42 99911-2233, Corsa vermelho 2012')">+ Cadastrar cliente por frase</span>
-        <span class="chip" onclick="usarExemplo('Altera telefone do Marcos Silva para 42 98877-6655')">✎ Alterar telefone</span>
-        <span class="chip" onclick="usarExemplo('Entrada Corsa vermelho 2500.90 no Caixa por Joelson')">💰 Lançar entrada</span>
-        <span class="chip" onclick="usarExemplo('Saída Gasto Casarão 35.00 no Caixa por Joelson')">🧾 Lançar nota/gasto</span>
-      </div>
-      <div id="respCerebro" class="ai-output" style="display:none;"></div>
-    </div>
-  </section>
-
-  <!-- TELA 5: CLIENTES, FORNECEDORES & CAIXA SEMANAL -->
-  <section id="screen-clientes" class="screen">
-    <div class="panel">
-      <h2>💰 Caixa Semanal (Joelson, Roseli e André)</h2>
-      <label>Tipo</label>
-      <select id="cxTipo">
-        <option value="entrada">Entrada (Serviço)</option>
-        <option value="saida">Saída / Nota de Gasto</option>
-      </select>
-      <label>Descrição / Veículo / Nota</label>
-      <input id="cxDesc" placeholder="Ex.: Corsa vermelho / Gasto Casarão" />
-      <label>Valor (R$)</label>
-      <input id="cxValor" type="number" step="0.01" placeholder="Ex.: 2500.90" />
-      <label>Quem lançou</label>
-      <select id="cxQuem">
-        <option value="Joelson">Joelson</option>
-        <option value="Roseli">Roseli</option>
-        <option value="André">André</option>
-      </select>
-      <label>Onde ficou o dinheiro / Quem pagou</label>
-      <select id="cxCustodia">
-        <option value="Caixa">Caixa</option>
-        <option value="Joelson">Com Joelson</option>
-        <option value="Roseli">Com Roseli</option>
-        <option value="André">Com André</option>
-      </select>
-      <button class="btn-primary" onclick="lancarCaixaManual()">Registrar no Caixa</button>
-      <button class="btn-secondary" onclick="copiarResumoSemana()">📋 Copiar Fechamento da Semana</button>
-      <div id="resumoCaixaDetalhe" class="ai-output"></div>
-      <div id="listaCaixa"></div>
-    </div>
-
-    <div class="panel">
-      <h2>👥 Clientes, Veículos & Fornecedores</h2>
-      <label>Categoria</label>
-      <select id="cliTipo">
-        <option value="Cliente">Cliente</option>
-        <option value="Fornecedor">Fornecedor</option>
-      </select>
-      <label>Nome</label>
-      <input id="cliNome" placeholder="Ex.: Marcos Silva" />
-      <label>Telefone / WhatsApp</label>
-      <input id="cliTel" placeholder="Ex.: 42 99911-2233" />
-      <label>Veículo / Endereço / Observação</label>
-      <input id="cliInfo" placeholder="Ex.: Corsa Vermelho 2012 — Centro" />
-      <button class="btn-primary" onclick="salvarContatoManual()">Salvar Contato</button>
-      <div id="listaContatos"></div>
-    </div>
-  </section>
-
-  <!-- TELA CONFIG CHAVE GEMINI & CÓPIA DE DADOS -->
-  <section id="screen-config" class="screen">
-    <div class="panel">
-      <h2>🔑 Configuração da Chave Gemini</h2>
-      <p style="font-size:0.78rem;color:#94a3b8;line-height:1.4;">Cole sua chave do Google AI Studio para ativar as respostas com IA.</p>
-      <label>API Key do Gemini</label>
-      <input id="apiKeyInput" type="password" placeholder="AIza..." />
-      <button class="btn-primary" onclick="salvarApiKey()">Salvar Chave</button>
-    </div>
-
-    <div class="panel">
-      <h2>💾 Backup Local (Evita Perda no content://)</h2>
-      <p style="font-size:0.78rem;color:#94a3b8;line-height:1.4;">Como o modo <code>content://</code> pode limpar dados ao fechar o Chrome, use os botões abaixo para copiar seus dados gravados ou restaurar quando abrir de novo.</p>
-      <button class="btn-secondary" onclick="copiarBackupJSON()">📋 Copiar Dados Gravados (JSON)</button>
-      <label>Colar backup salvo para restaurar</label>
-      <textarea id="backupInput" placeholder="Cole aqui o JSON copiado anteriormente..."></textarea>
-      <button class="btn-primary" onclick="restaurarBackupJSON()">Restaurar Dados</button>
-      <div id="backupStatus" class="backup-status"></div>
-    </div>
-  </section>
-
-  <footer>
-    Desenvolvido para Neumann Renovadora de Veículos<br/>
-    Versão v4 • Histórico com Voltar + Backup local
-  </footer>
-
-  <script>
-    const SYSTEM_PROMPT = `Você é Augusto, Assistente Executivo Virtual da NEUMANN AI, representando a Neumann Renovadora de Veículos (funilaria automotiva, recuperação de lataria, desamassamento com Spotter Cyborg, preparação de superfícies, pintura automotiva e renovação estética).
-Idioma: Português brasileiro. Tom: profissional, cordial, natural e objetivo. Nunca se passe por humano e não mencione o nome pessoal de Joelson ao cliente.
-Regras: NUNCA invente preços, custos ou prazos. Separe sempre PEÇAS/INSUMOS e SERVIÇOS (MÃO DE OBRA). Marque orçamentos como "Aguardando aprovação" e indique quando exige avaliação técnica presencial.`;
-
-    const VALID_SCREENS = ['home', 'atendimento', 'orcamento', 'os', 'cerebro', 'clientes', 'config'];
-    let memoryStore = {};
-    let state = { atendimentos: [], orcamentos: [], os: [], contatos: [], caixa: [] };
-    let pendingAction = null;
-    let recognition = null;
-    let isListening = false;
-
-    function readStorage(key) {
-      return window.localStorage.getItem(key);
-    }
-
-    function writeStorage(key, val) {
-      // Confirma a gravação real no navegador antes de informar sucesso.
-      window.localStorage.setItem(key, val);
-      if (window.localStorage.getItem(key) !== val) {
-        throw new Error('A conferência dos dados gravados falhou.');
-      }
-      memoryStore[key] = val;
-      return true;
-    }
-
-    function loadInitialState() {
-      try {
-        const raw = readStorage('augusto_neumann_v1');
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = Object.assign({ atendimentos: [], orcamentos: [], os: [], contatos: [], caixa: [] }, parsed);
-        }
-      } catch (e) {
-        console.error('Falha ao carregar os dados:', e);
-        alert('O Augusto não conseguiu ler os dados salvos neste navegador. Não limpe os dados do Chrome. Detalhe: ' + e.message);
-      }
-    }
-
-    function saveState() {
-      try {
-        writeStorage('augusto_neumann_v1', JSON.stringify(state));
-        renderAll();
-        return true;
-      } catch (e) {
-        console.error('Falha ao salvar os dados:', e);
-        alert('ATENÇÃO: os dados NÃO foram confirmados como salvos. Não feche esta página. Faça uma cópia de segurança e verifique o armazenamento do Chrome. Detalhe: ' + e.message);
-        return false;
-      }
-    }
-
-    function applyScreenFromName(name) {
-      const targetName = VALID_SCREENS.indexOf(name) >= 0 ? name : 'home';
-      const radio = document.getElementById('nav-' + targetName);
-      if (radio) radio.checked = true;
-      // Não depender apenas do seletor CSS de irmãos dos radios.
-      document.querySelectorAll('.screen').forEach(function(screen) {
-        screen.classList.toggle('active', screen.id === 'screen-' + targetName);
-      });
-      if (targetName === 'config') {
-        const inp = document.getElementById('apiKeyInput');
-        if (inp) inp.value = readStorage('augusto_gemini_key') || '';
-        const st = document.getElementById('backupStatus');
-        if (st) {
-          st.textContent = `Itens salvos na sessão: ${state.os.length} OS • ${state.orcamentos.length} Orçamentos • ${state.atendimentos.length} Atendimentos • ${state.caixa.length} Lançamentos de Caixa • ${state.contatos.length} Contatos.`;
-        }
-      }
-      renderAll();
-    }
-
-    function openScreen(name, pushHash) {
-      const targetName = VALID_SCREENS.indexOf(name) >= 0 ? name : 'home';
-      applyScreenFromName(targetName);
-      if (pushHash !== false) {
-        try {
-          const desiredHash = targetName === 'home' ? '#home' : '#' + targetName;
-          if (window.location.hash !== desiredHash) {
-            window.location.hash = desiredHash;
-          }
-        } catch (e) {}
-      }
-      window.scrollTo(0, 0);
-    }
-
-    function goHome() { openScreen('home'); }
-
-    window.addEventListener('hashchange', function() {
-      const h = (window.location.hash || '').replace(/^#/, '');
-      applyScreenFromName(h || 'home');
-    });
-
-    // Navegação por toque/clique em qualquer cartão ou atalho ligado aos radios.
-    document.addEventListener('click', function(event) {
-      const label = event.target.closest('label[for^="nav-"]');
-      if (!label) return;
-      const name = label.getAttribute('for').replace(/^nav-/, '');
-      if (VALID_SCREENS.indexOf(name) !== -1) openScreen(name);
-    });
-
-    function salvarApiKey() {
-      const k = document.getElementById('apiKeyInput').value.trim();
-      writeStorage('augusto_gemini_key', k);
-      alert('Chave configurada!');
-      goHome();
-    }
-
-    function copiarBackupJSON() {
-      const payload = JSON.stringify({ state: state, savedAt: new Date().toISOString() }, null, 2);
-      const box = document.getElementById('backupInput');
-      if (box) box.value = payload;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(payload).catch(function(){});
-      }
-      alert('Backup JSON copiado e exibido na caixa abaixo!');
-    }
-
-    function restaurarBackupJSON() {
-      const raw = (document.getElementById('backupInput').value || '').trim();
-      if (!raw) { alert('Cole o JSON de backup primeiro.'); return; }
-      try {
-        const parsed = JSON.parse(raw);
-        const incoming = parsed.state ? parsed.state : parsed;
-        state = Object.assign({ atendimentos: [], orcamentos: [], os: [], contatos: [], caixa: [] }, incoming);
-        saveState();
-        alert('Dados restaurados com sucesso!');
-      } catch (e) {
-        alert('JSON inválido. Verifique o texto colado.');
-      }
-    }
-
-    async function callGemini(userText) {
-      const key = readStorage('augusto_gemini_key');
-      if (!key) return null;
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-            contents: [{ role: 'user', parts: [{ text: userText }] }]
-          })
-        });
-        const data = await res.json();
-        return data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]
-          ? data.candidates[0].content.parts[0].text
-          : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function toggleVoice() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        alert('Use o microfone do teclado Samsung ou digite o comando na barra.');
-        return;
-      }
-      if (!recognition) {
-        recognition = new SpeechRec();
-        recognition.lang = 'pt-BR';
-        recognition.interimResults = false;
-        recognition.onresult = function(e) {
-          document.getElementById('globalInput').value = e.results[0][0].transcript;
-          handleCommand();
-        };
-        recognition.onend = function() {
-          isListening = false;
-          document.getElementById('micBtn').classList.remove('listening');
-        };
-      }
-      if (isListening) {
-        recognition.stop();
-      } else {
-        isListening = true;
-        document.getElementById('micBtn').classList.add('listening');
-        recognition.start();
-      }
-    }
-
-    function usarExemplo(txt) {
-      document.getElementById('globalInput').value = txt;
-      handleCommand();
-    }
-
-    async function handleCommand() {
-      const raw = document.getElementById('globalInput').value.trim();
-      if (!raw) return;
-      const lower = raw.toLowerCase();
-
-      if (lower.startsWith('altera') || lower.startsWith('muda') || lower.startsWith('atualiza')) {
-        const found = state.contatos.find(c => lower.includes(c.nome.toLowerCase()));
-        if (!found) {
-          alert('Não encontrei esse nome nos contatos cadastrados.');
-          return;
-        }
-        const telMatch = raw.match(/(\(?\d{2}\)?\s*\d{4,5}[-\s]?\d{4})/);
-        const endMatch = raw.match(/endere[çc]o\s+(?:de\s+.+?\s+)?para\s+([^,.;]+)/i);
-        const novoTel = telMatch ? telMatch[1] : found.tel;
-        const novoInfo = endMatch ? endMatch[1].trim() : found.info;
-
-        pendingAction = { type: 'update_contato', id: found.id, novoTel, novoInfo };
-        document.getElementById('confirmText').innerHTML =
-          `<strong>Atualizar Contato:</strong> ${found.nome}<br>` +
-          `Telefone: <s>${found.tel || '-'}</s> → <strong>${novoTel}</strong><br>` +
-          `Info/Endereço: <s>${found.info || '-'}</s> → <strong>${novoInfo}</strong>`;
-        document.getElementById('confirmBox').classList.add('show');
-        return;
-      }
-
-      if (lower.startsWith('cadastra') || lower.startsWith('salva cliente') || lower.startsWith('novo cliente')) {
-        const telMatch = raw.match(/(\(?\d{2}\)?\s*\d{4,5}[-\s]?\d{4})/);
-        const semPrefixo = raw.replace(/^(cadastra|salva|novo)\s+(o\s+|a\s+)?(cliente|fornecedor)?\s*/i, '');
-        const partes = semPrefixo.split(',').map(p => p.trim());
-        const nome = partes[0] || 'Novo Contato';
-        const tel = telMatch ? telMatch[1] : '';
-        const info = partes.filter(p => p !== nome && (!tel || !p.includes(tel))).join(' • ');
-        const tipo = lower.includes('fornecedor') ? 'Fornecedor' : 'Cliente';
-
-        pendingAction = { type: 'add_contato', data: { id: Date.now(), tipo, nome, tel, info } };
-        document.getElementById('confirmText').innerHTML =
-          `<strong>Novo ${tipo}:</strong> ${nome}<br>Telefone: ${tel || 'Não informado'}<br>Detalhes: ${info || '-'}`;
-        document.getElementById('confirmBox').classList.add('show');
-        return;
-      }
-
-      if (lower.startsWith('entrada') || lower.startsWith('saída') || lower.startsWith('saida') || lower.startsWith('gasto')) {
-        const tipo = lower.startsWith('entrada') ? 'entrada' : 'saida';
-        const valMatch = raw.match(/(\d+[.,]\d{1,2}|\d+)/);
-        const valor = valMatch ? parseFloat(valMatch[1].replace(',', '.')) : 0;
-        let custodia = 'Caixa';
-        if (lower.includes('roseli')) custodia = 'Roseli';
-        else if (lower.includes('andré') || lower.includes('andre')) custodia = 'André';
-        else if (lower.includes('joelson')) custodia = 'Joelson';
-        const quem = custodia === 'Caixa' ? 'Joelson' : custodia;
-
-        pendingAction = {
-          type: 'add_caixa',
-          data: { id: Date.now(), data: new Date().toLocaleDateString('pt-BR'), tipo, desc: raw, valor, quem, custodia }
-        };
-        document.getElementById('confirmText').innerHTML =
-          `<strong>Lançamento no Caixa (${tipo.toUpperCase()}):</strong><br>` +
-          `Descrição: ${raw}<br>Valor: <strong>R$ ${valor.toFixed(2)}</strong> • Custódia: <strong>${custodia}</strong>`;
-        document.getElementById('confirmBox').classList.add('show');
-        return;
-      }
-
-      openScreen('cerebro');
-      const box = document.getElementById('respCerebro');
-      box.style.display = 'block';
-      box.textContent = 'Augusto analisando solicitação...';
-      const aiReply = await callGemini(raw);
-      box.textContent = aiReply || `Augusto (Modo Local):
-
-Recebi: "${raw}".
-• Para cadastrar: "Cadastra cliente Nome, telefone, veículo"
-• Para alterar: "Altera telefone de Nome para ..."
-• Para caixa: "Entrada ..." ou "Gasto ..."`;
-      document.getElementById('globalInput').value = '';
-    }
-
-    function confirmPendingAction() {
-      if (!pendingAction) return;
-      if (pendingAction.type === 'add_contato') state.contatos.unshift(pendingAction.data);
-      if (pendingAction.type === 'update_contato') {
-        const idx = state.contatos.findIndex(c => c.id === pendingAction.id);
-        if (idx >= 0) {
-          state.contatos[idx].tel = pendingAction.novoTel;
-          state.contatos[idx].info = pendingAction.novoInfo;
-        }
-      }
-      if (pendingAction.type === 'add_caixa') state.caixa.unshift(pendingAction.data);
-      pendingAction = null;
-      document.getElementById('confirmBox').classList.remove('show');
-      document.getElementById('globalInput').value = '';
-      saveState();
-    }
-
-    function cancelPendingAction() {
-      pendingAction = null;
-      document.getElementById('confirmBox').classList.remove('show');
-    }
-
-    async function gerarRespostaAtendimento() {
-      const msg = document.getElementById('msgCliente').value.trim();
-      if (!msg) return;
-      const box = document.getElementById('respAtendimento');
-      box.style.display = 'block';
-      box.textContent = 'Preparando resposta cordial e triagem...';
-      const ai = await callGemini(`Triagem de cliente para Neumann Renovadora de Veículos. Mensagem recebida: "${msg}". Gere: 1) Resposta cordial para WhatsApp pedindo modelo/ano do veículo e fotos nítidas do dano; 2) Resumo curto interno de triagem.`);
-      const respostaFinal = ai ||
-        `Olá! Tudo bem? Aqui é o Augusto, assistente virtual da Neumann Renovadora de Veículos.
-
-Para agilizar sua triagem de funilaria/pintura, por favor me informe o modelo e ano do veículo e envie fotos nítidas da área afetada.`;
-      box.textContent = respostaFinal;
-      state.atendimentos.unshift({ id: Date.now(), data: new Date().toLocaleDateString('pt-BR'), msg, resposta: respostaFinal });
-      saveState();
-    }
-
-    function salvarOrcamento() {
-      const veiculo = document.getElementById('orcVeiculo').value.trim();
-      const pecas = document.getElementById('orcPecas').value.trim();
-      const servicos = document.getElementById('orcServicos').value.trim();
-      if (!veiculo) { alert('Informe o cliente e o veículo.'); return; }
-      state.orcamentos.unshift({
-        id: Date.now(),
-        veiculo,
-        pecas: pecas || 'Nenhuma peça listada',
-        servicos: servicos || 'Avaliação técnica presencial necessária',
-        status: 'Aguardando aprovação'
-      });
-      document.getElementById('orcVeiculo').value = '';
-      document.getElementById('orcPecas').value = '';
-      document.getElementById('orcServicos').value = '';
-      saveState();
-    }
-
-    async function revisarOrcamentoIA() {
-      const veiculo = document.getElementById('orcVeiculo').value.trim();
-      const pecas = document.getElementById('orcPecas').value.trim();
-      const servicos = document.getElementById('orcServicos').value.trim();
-      const box = document.getElementById('respOrcamento');
-      box.style.display = 'block';
-      box.textContent = 'Revisando estrutura do orçamento...';
-      const ai = await callGemini(`Revise este rascunho de orçamento da Neumann Renovadora de Veículos sem inventar preços: Veículo: ${veiculo}. Peças: ${pecas}. Serviços: ${servicos}.`);
-      box.textContent = ai || `Rascunho organizado (Aguardando aprovação):
-• Veículo: ${veiculo || '-'}
-• Peças/Insumos: ${pecas || 'A definir'}
-• Serviços: ${servicos || 'A definir'}
-• Observação: Sujeito à inspeção técnica presencial na oficina.`;
-    }
-
-    function salvarOS() {
-      const veiculo = document.getElementById('osVeiculo').value.trim();
-      const etapa = document.getElementById('osEtapa').value;
-      if (!veiculo) { alert('Informe o veículo e cliente.'); return; }
-      state.os.unshift({ id: Date.now(), veiculo, etapa, data: new Date().toLocaleDateString('pt-BR') });
-      document.getElementById('osVeiculo').value = '';
-      saveState();
-    }
-
-    function avancarOS(id) {
-      const etapas = ['Triagem / Orçamento', 'Funilaria / Spotter Cyborg', 'Preparação', 'Pintura', 'Polimento / Pronto'];
-      const item = state.os.find(o => o.id === id);
-      if (!item) return;
-      item.etapa = etapas[(etapas.indexOf(item.etapa) + 1) % etapas.length];
-      saveState();
-    }
-
-    function lancarCaixaManual() {
-      const tipo = document.getElementById('cxTipo').value;
-      const desc = document.getElementById('cxDesc').value.trim();
-      const valor = parseFloat(document.getElementById('cxValor').value || '0');
-      const quem = document.getElementById('cxQuem').value;
-      const custodia = document.getElementById('cxCustodia').value;
-      if (!desc || !valor) { alert('Preencha descrição e valor.'); return; }
-      state.caixa.unshift({ id: Date.now(), data: new Date().toLocaleDateString('pt-BR'), tipo, desc, valor, quem, custodia });
-      document.getElementById('cxDesc').value = '';
-      document.getElementById('cxValor').value = '';
-      saveState();
-    }
-
-    function calcularCaixa() {
-      let entradas = 0, saidas = 0;
-      const custodia = { Caixa: 0, Joelson: 0, Roseli: 0, André: 0 };
-      state.caixa.forEach(item => {
-        const sinal = item.tipo === 'entrada' ? 1 : -1;
-        if (item.tipo === 'entrada') entradas += item.valor;
-        else saidas += item.valor;
-        if (custodia[item.custodia] !== undefined) custodia[item.custodia] += sinal * item.valor;
-      });
-      return { entradas, saidas, liquido: entradas - saidas, custodia };
-    }
-
-    function copiarResumoSemana() {
-      const c = calcularCaixa();
-      const linhas = state.caixa.map(i => `${i.data} | ${i.tipo.toUpperCase()} | ${i.desc} | ${i.quem} (${i.custodia}) | R$ ${i.valor.toFixed(2)}`).join('\n');
-      const texto = `FECHAMENTO SEMANAL — NEUMANN RENOVADORA DE VEÍCULOS
-Entradas: R$ ${c.entradas.toFixed(2)}
-Saídas/Notas: R$ ${c.saidas.toFixed(2)}
-Saldo Líquido: R$ ${c.liquido.toFixed(2)}
-Custódia -> Caixa: R$ ${c.custodia.Caixa.toFixed(2)} | Joelson: R$ ${c.custodia.Joelson.toFixed(2)} | Roseli: R$ ${c.custodia.Roseli.toFixed(2)} | André: R$ ${c.custodia.André.toFixed(2)}
-
-LANÇAMENTOS:
-${linhas}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(texto).catch(function(){});
-      }
-      alert('Resumo semanal pronto para copiar/colar!');
-    }
-
-    function salvarContatoManual() {
-      const tipo = document.getElementById('cliTipo').value;
-      const nome = document.getElementById('cliNome').value.trim();
-      const tel = document.getElementById('cliTel').value.trim();
-      const info = document.getElementById('cliInfo').value.trim();
-      if (!nome) { alert('Informe o nome.'); return; }
-      state.contatos.unshift({ id: Date.now(), tipo, nome, tel, info });
-      document.getElementById('cliNome').value = '';
-      document.getElementById('cliTel').value = '';
-      document.getElementById('cliInfo').value = '';
-      saveState();
-    }
-
-    function renderAll() {
-      document.getElementById('cntAtend').textContent = state.atendimentos.length;
-      document.getElementById('cntOrc').textContent = state.orcamentos.length;
-      document.getElementById('cntOS').textContent = state.os.length;
-      document.getElementById('badgeAtend').textContent = state.atendimentos.length;
-      document.getElementById('badgeOrc').textContent = state.orcamentos.length;
-      document.getElementById('badgeOS').textContent = state.os.length;
-
-      const c = calcularCaixa();
-      document.getElementById('caixaResumoTopo').textContent = `Saldo: R$ ${c.liquido.toFixed(2)}`;
-      document.getElementById('resumoCaixaDetalhe').textContent =
-        `Entradas: R$ ${c.entradas.toFixed(2)} | Saídas: R$ ${c.saidas.toFixed(2)} | Líquido: R$ ${c.liquido.toFixed(2)}
-` +
-        `Custódia -> Caixa: R$ ${c.custodia.Caixa.toFixed(2)} • Joelson: R$ ${c.custodia.Joelson.toFixed(2)} • Roseli: R$ ${c.custodia.Roseli.toFixed(2)} • André: R$ ${c.custodia.André.toFixed(2)}`;
-
-      document.getElementById('listaAtendimentos').innerHTML = state.atendimentos.length
-        ? state.atendimentos.map(a => `<div class="list-item"><strong>${a.data}</strong> — ${a.msg}<br><span class="badge">Triagem salva</span></div>`).join('')
-        : '<p style="font-size:0.8rem;color:#94a3b8;">Nenhum atendimento registrado ainda.</p>';
-
-      document.getElementById('listaOrcamentos').innerHTML = state.orcamentos.length
-        ? state.orcamentos.map(o => `<div class="list-item"><strong>${o.veiculo}</strong><br>Peças: ${o.pecas}<br>Serviços: ${o.servicos}<br><span class="badge">${o.status}</span></div>`).join('')
-        : '<p style="font-size:0.8rem;color:#94a3b8;">Nenhum orçamento registrado ainda.</p>';
-
-      document.getElementById('listaOS').innerHTML = state.os.length
-        ? state.os.map(o => `<div class="list-item" onclick="avancarOS(${o.id})" style="cursor:pointer;"><strong>${o.veiculo}</strong> (${o.data})<br><span class="badge">${o.etapa} ↻</span></div>`).join('')
-        : '<p style="font-size:0.8rem;color:#94a3b8;">Nenhum veículo ativo na oficina.</p>';
-
-      document.getElementById('listaCaixa').innerHTML = state.caixa.map(i =>
-        `<div class="list-item"><strong>${i.tipo === 'entrada' ? '+' : '-'} R$ ${i.valor.toFixed(2)}</strong> — ${i.desc}<br><span class="badge">${i.quem} • ${i.custodia} (${i.data})</span></div>`
-      ).join('');
-
-      document.getElementById('listaContatos').innerHTML = state.contatos.length
-        ? state.contatos.map(ct => `<div class="list-item"><strong>${ct.nome}</strong> (${ct.tipo})<br>Tel: ${ct.tel || '-'} • ${ct.info || '-'}</div>`).join('')
-        : '<p style="font-size:0.8rem;color:#94a3b8;">Nenhum contato cadastrado ainda.</p>';
-    }
-
-    loadInitialState();
-    const startHash = (window.location.hash || '').replace(/^#/, '');
-    applyScreenFromName(startHash || 'home');
-  </script>
-</body>
-</html>
+    .hero-role-
