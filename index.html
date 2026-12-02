@@ -1,207 +1,131 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f4c81" />
-  <title>Augusto — Projeto 2 | Neumann Renovadora de Veículos</title>
-  <style>
-    :root {
-      --bg-royal: #0f4c81;
-      --bg-deep: #091526;
-      --card-bg: #10223b;
-      --card-border: #1e3a5f;
-      --orange: #f58220;
-      --orange-soft: rgba(245, 130, 32, 0.16);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --green: #10b981;
-      --red: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background: radial-gradient(ellipse at 58% -12%, #1456a5 0%, #07162d 44%, #030b18 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 20px 24px 34px 282px;
-      max-width: 1720px;
-      margin: 0 auto;
-    }
-    .sidebar {
-      position: fixed; z-index: 20; inset: 0 auto 0 max(0px, calc((100vw - 1720px)/2));
-      width: 260px; padding: 22px 15px; overflow-y: auto;
-      background: linear-gradient(180deg, rgba(3,16,39,.98), rgba(2,9,24,.98));
-      border-right: 1px solid rgba(42,151,255,.45); box-shadow: 8px 0 30px rgba(0,0,0,.28);
-    }
-    .brand { padding: 8px 10px 20px; text-align:center; border-bottom:1px solid rgba(56,189,248,.28); margin-bottom:16px; }
-    .brand-car-svg { width: 140px; height: 32px; margin: 0 auto 2px; display: block; }
-    .brand-mark { font-size:2rem; font-weight:900; font-style:italic; letter-spacing:-1.5px; color:#f8fafc; text-shadow:0 0 18px #168bff; line-height: 1; }
-    .brand-mark span { color:#f59e0b; }
-    .brand small { display:block; color:#dbeafe; font-size:.76rem; font-weight:700; margin-top:4px; letter-spacing: .5px; }
-    .brand em { display:block; color:#fbbf24; font-size:.75rem; margin-top:10px; }
-    .side-link { display:flex; align-items:center; gap:12px; color:#eaf4ff; text-decoration:none; padding:11px 13px; margin:5px 0; border-radius:12px; font-weight:650; cursor:pointer; border:1px solid transparent; transition: .15s ease; }
-    .side-link:hover, .side-link.current { background:linear-gradient(100deg,#f59e0b,#f97316); color:#111827; box-shadow:0 5px 18px #f9731638; }
-    .side-link .ico { width:24px; text-align:center; font-size:1.15rem; }
-    .side-foot { margin-top:24px; padding:14px 8px; text-align:center; border:1px solid #1762a5; border-radius:16px; color:#dbeafe; font-size:.78rem; background: rgba(11, 34, 66, 0.45); }
-    .side-foot .hands { font-size: 1.5rem; margin-bottom: 4px; display: block; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091526">
+<title>Augusto V5 — Neumann AI</title>
+<style>
+:root{--bg:#081321;--panel:#10233b;--panel2:#0b1a2d;--line:#244466;--orange:#f58220;--blue:#2463a6;--text:#f8fafc;--muted:#9db0c7;--green:#10b981;--red:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#104b7b 0,#081321 260px);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.app{max-width:900px;margin:auto;padding:14px 14px 40px}.header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 16px}.brand h1{font-size:1.18rem;margin:0;letter-spacing:.5px}.brand p{font-size:.76rem;color:#d4e5f7;margin:4px 0 0}.status{font-size:.72rem;border:1px solid #46749e;border-radius:99px;padding:6px 9px;color:#cde5ff;white-space:nowrap}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;scrollbar-width:thin}nav button{flex:0 0 auto;background:#102944;border:1px solid var(--line);color:#dcecff;border-radius:10px;padding:9px 12px;font-weight:650}
+nav button.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.screen{display:none}.screen.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px}.metric strong{display:block;font-size:1.35rem;color:var(--orange)}.metric span{font-size:.72rem;color:var(--muted)}.metric small{display:block;color:var(--muted);font-size:.68rem;margin-top:5px}
+h2{font-size:1rem;margin:0 0 10px}h3{font-size:.9rem;margin:0 0 8px}.muted,.hint{color:var(--muted);font-size:.78rem;line-height:1.45}.field{margin:9px 0}.field label{display:block;font-size:.76rem;color:#a9c9ed;margin-bottom:5px;font-weight:650}
+input,textarea,select{width:100%;background:var(--panel2);border:1px solid #315579;color:#fff;border-radius:10px;padding:11px;font:inherit;font-size:.88rem;outline:none}textarea{min-height:82px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--orange)}
+button{cursor:pointer}.btn{border:0;border-radius:10px;padding:10px 13px;font-weight:700;background:var(--orange);color:#fff}.btn.secondary{background:#1d4268;border:1px solid #3b6794}.btn.danger{background:#7f1d1d}.btn.good{background:#087b58}.btn.small{padding:7px 9px;font-size:.76rem}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions .btn{flex:1}
+.list{display:grid;gap:8px}.item{background:#09192b;border:1px solid #244466;border-radius:11px;padding:11px;font-size:.83rem;overflow-wrap:anywhere}.item strong{color:#fff}.item .sub{color:var(--muted);font-size:.74rem;margin-top:5px;white-space:pre-wrap}.tag{display:inline-block;border:1px solid #a85a1c;color:#ffd0a5;background:#572b12;padding:3px 7px;border-radius:99px;font-size:.68rem;margin-top:6px}
+.chatlog{height:270px;overflow:auto;background:#081321;border:1px solid var(--line);border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:8px}.bubble{max-width:94%;padding:9px 11px;border-radius:11px;white-space:pre-wrap;font-size:.84rem;line-height:1.45}.bubble.user{align-self:flex-end;background:#174a7b}.bubble.ai{align-self:flex-start;background:#172b43;border:1px solid #2a4b6c}.confirm{border:1px solid var(--orange);background:#38230f;border-radius:12px;padding:12px;margin:10px 0;display:none}.confirm.show{display:block}.confirm p{font-size:.84rem;white-space:pre-wrap}.notice{padding:10px;border-radius:10px;background:#102c45;border:1px solid #2a5c85;color:#d6eaff;font-size:.76rem;line-height:1.45;margin:9px 0}.notice.warn{background:#3a2913;border-color:#8b5a1c;color:#ffe0b3}.empty{color:var(--muted);font-size:.78rem;padding:10px 2px}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.footer{text-align:center;color:#7890aa;font-size:.7rem;margin-top:22px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:10px 8px}.metric strong{font-size:1.1rem}.two{grid-template-columns:1fr}.header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header"><div class="brand"><h1>🧠 AUGUSTO — NEUMANN AI</h1><p>Assistente Executivo Virtual • Neumann Renovadora de Veículos</p></div><div class="status" id="connectionStatus">● Modo local</div></header>
+<nav id="nav">
+<button data-screen="home" class="active">Início</button><button data-screen="cerebro">Cérebro</button><button data-screen="atendimento">Atendimento</button><button data-screen="clientes">Clientes</button><button data-screen="orcamentos">Orçamentos</button><button data-screen="os">Ordens de serviço</button><button data-screen="caixa">Caixa</button><button data-screen="config">Configurações</button>
+</nav>
+<div id="pendingBox" class="confirm"><strong>⚠️ Augusto está solicitando autorização</strong><p id="pendingText"></p><div class="actions"><button class="btn good" id="confirmBtn">Confirmar ação</button><button class="btn secondary" id="cancelBtn">Cancelar</button></div></div>
 
-    .screen { max-width: 1380px; margin: 0 auto; display: none; }
-    .screen.active { display: block; }
-    .nav-radio { display: none; }
+<section id="home" class="screen active">
+<div class="grid">
+<div class="metric"><strong id="mClientes">0</strong><span>Clientes</span></div><div class="metric"><strong id="mOrc">0</strong><span>Orçamentos</span></div><div class="metric"><strong id="mOS">0</strong><span>OS abertas</span></div>
+</div>
+<div class="card"><h2>Resumo financeiro</h2><div class="grid"><div class="metric"><strong id="mEntradas">R$ 0</strong><span>Entradas</span></div><div class="metric"><strong id="mSaidas">R$ 0</strong><span>Saídas</span></div><div class="metric"><strong id="mSaldo">R$ 0</strong><span>Saldo</span></div></div><p class="muted">Valores calculados a partir dos lançamentos registrados no caixa.</p></div>
+<div class="card"><h2>Comando rápido</h2><div class="field"><input id="quickCommand" placeholder="Ex.: Augusto, liste os orçamentos aguardando aprovação"></div><div class="actions"><button class="btn" id="quickSend">Enviar ao Augusto</button><button class="btn secondary" id="quickMic">🎙️ Falar</button></div></div>
+<div class="card"><h2>Visão geral</h2><p class="muted">Use o menu acima para registrar atendimentos, clientes, orçamentos, etapas da oficina e movimentações do caixa. As ações críticas ficam aguardando confirmação.</p><div class="notice warn">Nesta versão, o modo local grava neste navegador. Para sincronizar com Render/PostgreSQL e usar o GPT, configure a URL da API e publique também os endpoints do servidor descritos na documentação entregue com o projeto.</div></div>
+</section>
 
-    #nav-home:checked ~ #screen-home { display: block; }
-    #nav-atendimento:checked ~ #screen-atendimento { display: block; }
-    #nav-orcamento:checked ~ #screen-orcamento { display: block; }
-    #nav-os:checked ~ #screen-os { display: block; }
-    #nav-cerebro:checked ~ #screen-cerebro { display: block; }
-    #nav-clientes:checked ~ #screen-clientes { display: block; }
-    #nav-config:checked ~ #screen-config { display: block; }
+<section id="cerebro" class="screen">
+<div class="card"><h2>🧠 Central de comando do Augusto</h2><p class="muted">Cérebro principal previsto: GPT via servidor seguro. A chave da OpenAI nunca deve ficar neste HTML.</p><div id="chatlog" class="chatlog"><div class="bubble ai">Olá! Sou Augusto, assistente virtual da Neumann AI. Posso ajudar a organizar informações e preparar ações para aprovação.</div></div><div class="field"><textarea id="chatInput" placeholder="Escreva seu comando..."></textarea></div><div class="actions"><button class="btn" id="chatSend">Enviar comando</button><button class="btn secondary" id="chatMic">🎙️ Voz</button></div><div class="notice">O servidor deve validar cada ação. O modelo de IA não recebe acesso direto ao banco: ele solicita operações permitidas, e o backend aplica as regras.</div></div>
+</section>
 
-    #nav-home:checked ~ .top-actions .btn-back { visibility: hidden; }
-    #nav-atendimento:checked ~ .top-actions .btn-back,
-    #nav-orcamento:checked ~ .top-actions .btn-back,
-    #nav-os:checked ~ .top-actions .btn-back,
-    #nav-cerebro:checked ~ .top-actions .btn-back,
-    #nav-clientes:checked ~ .top-actions .btn-back,
-    #nav-config:checked ~ .top-actions .btn-back { visibility: visible; }
+<section id="atendimento" class="screen">
+<div class="card"><h2>💬 Atendimento ao cliente</h2><div class="field"><label>Mensagem recebida</label><textarea id="atMsg" placeholder="Cole aqui a mensagem recebida do cliente"></textarea></div><div class="field"><label>Contexto adicional (opcional)</label><input id="atContext" placeholder="Veículo, serviço ou observação"></div><button class="btn" id="makeReply">Preparar triagem e resposta</button><div id="atReply" class="notice" style="display:none;white-space:pre-wrap"></div><div class="actions"><button class="btn secondary" id="copyReply">Copiar resposta</button><button class="btn secondary" id="saveAt">Salvar atendimento</button></div></div><div class="card"><h2>Histórico</h2><div id="atList" class="list"></div></div>
+</section>
 
-    .top-actions { max-width: 1380px; margin: 0 auto 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .top-right-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .clock-pill {
-      background: rgba(10, 26, 51, 0.9);
-      border: 1px solid #1e4b82;
-      color: #dbeafe;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-back, .btn-key {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      cursor: pointer;
-    }
-    .btn-back {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.28);
-      color: #fff;
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-    .btn-key {
-      background: rgba(16, 34, 59, 0.92);
-      border: 1px solid var(--orange);
-      color: #fed7aa;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
+<section id="clientes" class="screen">
+<div class="card"><h2>👥 Cadastro de clientes e fornecedores</h2><div class="field"><label>Categoria</label><select id="clTipo"><option>Cliente</option><option>Fornecedor</option></select></div><div class="field"><label>Nome</label><input id="clNome"></div><div class="field"><label>Telefone / WhatsApp</label><input id="clTel" inputmode="tel"></div><div class="field"><label>Veículo, endereço ou observação</label><textarea id="clInfo"></textarea></div><button class="btn" id="saveClient">Salvar contato</button></div><div class="card"><h2>Contatos registrados</h2><div id="clList" class="list"></div></div>
+</section>
 
-    .voice-bar {
-      max-width: 1380px;
-      margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      background: var(--card-bg);
-      border: 1.5px solid var(--orange);
-      border-radius: 14px;
-      padding: 6px 8px 6px 14px;
-      gap: 8px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.32);
-    }
-    .voice-bar input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      font-size: 0.92rem;
-      outline: none;
-    }
-    .voice-bar input::placeholder { color: var(--text-muted); }
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .btn-mic { background: var(--orange); color: #fff; }
-    .btn-mic.listening { background: var(--red); animation: pulse 1s infinite; }
-    .btn-send { background: #1d4ed8; color: #fff; }
-    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+<section id="orcamentos" class="screen">
+<div class="card"><h2>🔧 Orçamento</h2><div class="field"><label>Cliente e veículo</label><input id="orCliente" placeholder="Nome do cliente — veículo/modelo/ano"></div><div class="two"><div class="field"><label>Peças e insumos (R$)</label><input id="orPecasValor" type="number" min="0" step=".01" placeholder="0,00"></div><div class="field"><label>Serviços / mão de obra (R$)</label><input id="orServicoValor" type="number" min="0" step=".01" placeholder="0,00"></div></div><div class="field"><label>Descrição das peças / insumos</label><textarea id="orPecas"></textarea></div><div class="field"><label>Descrição dos serviços</label><textarea id="orServicos" placeholder="Funilaria, Spotter Cyborg, preparação, pintura, polimento..."></textarea></div><div class="field"><label>Observações</label><textarea id="orObs"></textarea></div><button class="btn" id="saveQuote">Salvar orçamento como aguardando aprovação</button><div id="quoteTotal" class="notice">Total calculado: R$ 0,00</div></div><div class="card"><h2>Orçamentos</h2><div id="orList" class="list"></div></div>
+</section>
 
-    /* ================= HERO BANNER DA PÁGINA INICIAL ================= */
-    .hero-banner {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid #2575d4;
-      background:
-        radial-gradient(circle at 48% 35%, rgba(29, 130, 245, 0.42) 0%, rgba(7, 25, 56, 0.92) 62%, rgba(4, 14, 34, 0.98) 100%);
-      box-shadow: 0 14px 34px rgba(0,0,0,0.42);
-      padding: 20px 24px;
-      margin-bottom: 14px;
-      display: grid;
-      grid-template-columns: 1.05fr 1.15fr 1fr;
-      align-items: center;
-      gap: 16px;
-    }
-    .hero-left { z-index: 2; }
-    .hero-logo-wrap { max-width: 260px; }
-    .hero-tagline {
-      color: #f8fafc;
-      font-style: italic;
-      font-weight: 700;
-      font-size: 0.92rem;
-      margin-top: 6px;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
-    }
-    .hero-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      z-index: 2;
-    }
-    .car-showcase {
-      width: 100%;
-      max-width: 340px;
-      filter: drop-shadow(0 12px 18px rgba(0, 120, 255, 0.45));
-    }
-    .hero-right {
-      text-align: right;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-    }
-    .hero-welcome {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-    .hero-name {
-      font-size: 2.3rem;
-      font-weight: 900;
-      line-height: 1.05;
-      color: #ffffff;
-      letter-spacing: -0.5px;
-      text-shadow: 0 3px 14px rgba(0,0,0,0.55);
-      margin: 2px 0 8px;
-    }
-    .hero-role-
+<section id="os" class="screen">
+<div class="card"><h2>📋 Ordem de serviço</h2><div class="field"><label>Cliente e veículo</label><input id="osCliente" placeholder="Cliente — veículo"></div><div class="field"><label>Referência do orçamento (opcional)</label><input id="osOrc" placeholder="Número ou identificação do orçamento"></div><div class="field"><label>Etapa</label><select id="osEtapa"><option>Triagem / Orçamento</option><option>Aguardando aprovação</option><option>Funilaria / Spotter Cyborg</option><option>Preparação</option><option>Pintura</option><option>Polimento</option><option>Pronto para entrega</option><option>Entregue / Encerrada</option></select></div><div class="field"><label>Observações</label><textarea id="osObs"></textarea></div><button class="btn" id="saveOS">Criar ordem de serviço</button></div><div class="card"><h2>Veículos em acompanhamento</h2><div id="osList" class="list"></div></div>
+</section>
+
+<section id="caixa" class="screen">
+<div class="card"><h2>💰 Caixa da oficina</h2><div class="field"><label>Tipo de lançamento</label><select id="cxTipo"><option value="entrada">Entrada</option><option value="saida">Saída / despesa</option></select></div><div class="field"><label>Descrição / veículo / documento</label><input id="cxDesc"></div><div class="two"><div class="field"><label>Valor (R$)</label><input id="cxValor" type="number" min="0" step=".01"></div><div class="field"><label>Data</label><input id="cxData" type="date"></div></div><div class="two"><div class="field"><label>Responsável pelo lançamento</label><select id="cxQuem"><option>Joelson</option><option>Roseli</option><option>André</option></select></div><div class="field"><label>Custódia / pagamento</label><select id="cxCustodia"><option>Caixa</option><option>Joelson</option><option>Roseli</option><option>André</option></select></div></div><button class="btn" id="saveCash">Registrar lançamento</button><button class="btn secondary" id="cashReport">Copiar relatório do caixa</button></div><div class="card"><h2>Lançamentos</h2><div id="cxList" class="list"></div></div></section>
+
+<section id="config" class="screen">
+<div class="card"><h2>⚙️ Conexão e segurança</h2><div class="field"><label>URL base do servidor Render</label><input id="apiBase" placeholder="https://seu-servico.onrender.com"></div><div class="actions"><button class="btn" id="saveConfig">Salvar configuração</button><button class="btn secondary" id="testApi">Testar conexão</button></div><p id="apiMessage" class="notice">Sem servidor configurado: o aplicativo funciona no modo local neste navegador.</p></div>
+<div class="card"><h2>Backup e restauração</h2><p class="muted">O backup contém os registros armazenados neste navegador. Guarde-o em local seguro.</p><div class="actions"><button class="btn" id="exportBackup">Baixar backup JSON</button><button class="btn secondary" id="importTrigger">Restaurar JSON</button></div><input type="file" id="importFile" accept="application/json" hidden></div>
+<div class="card"><h2>Integração com o servidor</h2><p class="muted">Contrato esperado nesta versão: GET /api/health; GET /api/state; PUT /api/state; POST /api/assistant. A autenticação e as permissões devem ser implementadas no backend. O navegador não deve receber DATABASE_URL nem OPENAI_API_KEY.</p><div class="notice warn">Ainda não há confirmação de que esses endpoints existam no seu serviço Render. Configurar a URL, por si só, não cria as rotas no servidor.</div></div>
+<div class="card"><h2>Regras operacionais</h2><ul class="muted" style="padding-left:19px;line-height:1.7"><li>Não inventar preços, custos ou prazos.</li><li>Separar peças/insumos de serviços/mão de obra.</li><li>Orçamentos ficam aguardando aprovação até autorização responsável.</li><li>Descontos, promessas comerciais e gastos com anúncios exigem aprovação.</li><li>Não enviar mensagens nem publicar conteúdo sem integração autorizada.</li><li>Proteger dados e imagens dos clientes.</li></ul></div>
+</section>
+<div class="footer">NEUMANN AI • AUGUSTO V5 • Aplicativo em evolução</div>
+</div>
+<script>
+"use strict";
+const STORE_KEY="augusto_neumann_v5";
+const CONFIG_KEY="augusto_neumann_config_v5";
+const emptyState=()=>({atendimentos:[],contatos:[],orcamentos:[],os:[],caixa:[]});
+let state=loadState(),config=loadConfig(),pending=null,lastReply="";
+const $=id=>document.getElementById(id);
+function loadState(){try{return {...emptyState(),...JSON.parse(localStorage.getItem(STORE_KEY)||"{}")}}catch{return emptyState()}}
+function loadConfig(){try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||"{}")}catch{return {}}}
+function persist(){try{const payload=JSON.stringify(state);localStorage.setItem(STORE_KEY,payload);if(localStorage.getItem(STORE_KEY)!==payload)throw new Error("A conferência da gravação falhou.");render();return true}catch(e){console.error("Falha ao salvar os dados do Augusto:",e);alert("ATENÇÃO: o Augusto NÃO confirmou o salvamento. Não feche esta página antes de exportar um backup. Verifique as permissões e o armazenamento do navegador. Detalhe: "+(e&&e.message?e.message:"erro desconhecido"));return false}}
+function money(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function id(){return Date.now()+Math.floor(Math.random()*1000)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showScreen(name){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===name));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.screen===name));window.scrollTo({top:0,behavior:"smooth"})}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-screen]");if(b)showScreen(b.dataset.screen)});
+function cashTotals(){let ent=0,sai=0;state.caixa.forEach(x=>x.tipo==="entrada"?ent+=Number(x.valor):sai+=Number(x.valor));return {ent,sai,saldo:ent-sai}}
+function card(title,body,sub="",buttons=""){return `<article class="item"><strong>${esc(title)}</strong><div class="sub">${esc(body)}</div>${sub?`<span class="tag">${esc(sub)}</span>`:""}${buttons}</article>`}
+function render(){
+$("mClientes").textContent=state.contatos.filter(x=>x.tipo==="Cliente").length;$("mOrc").textContent=state.orcamentos.length;$("mOS").textContent=state.os.filter(x=>x.etapa!=="Entregue / Encerrada").length;
+const c=cashTotals();$("mEntradas").textContent=money(c.ent);$("mSaidas").textContent=money(c.sai);$("mSaldo").textContent=money(c.saldo);
+$("clList").innerHTML=state.contatos.length?state.contatos.map(x=>card(x.nome,`${x.tipo} • ${x.tel||"Sem telefone"}\n${x.info||""}`,"Contato")).join(""):'<p class="empty">Nenhum contato cadastrado.</p>';
+$("atList").innerHTML=state.atendimentos.length?state.atendimentos.map(x=>card(x.data,x.mensagem+"\n\nResposta preparada: "+x.resposta,"Atendimento")).join(""):'<p class="empty">Nenhum atendimento registrado.</p>';
+$("orList").innerHTML=state.orcamentos.length?state.orcamentos.map(x=>card(x.cliente,`Peças: ${x.pecasDesc||"-"} (${money(x.pecasValor)})\nServiços: ${x.servicosDesc||"-"} (${money(x.servicoValor)})\nTotal: ${money(x.total)}\n${x.obs||""}`,x.status,`<div class="actions"><button class="btn small secondary" onclick="approveQuote(${x.id})">Marcar aprovado</button><button class="btn small secondary" onclick="createOSFromQuote(${x.id})">Criar OS</button></div>`)).join(""):'<p class="empty">Nenhum orçamento registrado.</p>';
+$("osList").innerHTML=state.os.length?state.os.map(x=>card(x.cliente,`Criada: ${x.data}\nOrçamento: ${x.orcamento||"-"}\n${x.obs||""}`,x.etapa,`<div class="actions"><button class="btn small secondary" onclick="advanceOS(${x.id})">Avançar etapa</button></div>`)).join(""):'<p class="empty">Nenhuma ordem de serviço.</p>';
+$("cxList").innerHTML=state.caixa.length?state.caixa.map(x=>card(`${x.tipo==="entrada"?"+":"−"} ${money(x.valor)} — ${x.descricao}`,`${x.data} • Lançado por ${x.quem} • Custódia: ${x.custodia}`,x.tipo==="entrada"?"Entrada":"Saída")).join(""):'<p class="empty">Nenhum lançamento.</p>';
+}
+function setPending(description,action){pending=action;$("pendingText").textContent=description;$("pendingBox").classList.add("show")}
+$("confirmBtn").onclick=()=>{if(!pending)return;const fn=pending;pending=null;$("pendingBox").classList.remove("show");fn();};
+$("cancelBtn").onclick=()=>{pending=null;$("pendingBox").classList.remove("show")};
+function approveQuote(qid){const q=state.orcamentos.find(x=>x.id===qid);if(!q)return;setPending(`Marcar orçamento de ${q.cliente} como APROVADO? Confirme que a autorização do cliente foi recebida.`,()=>{q.status="Aprovado";persist()})}
+function createOSFromQuote(qid){const q=state.orcamentos.find(x=>x.id===qid);if(!q)return;setPending(`Criar uma ordem de serviço para ${q.cliente}?`,()=>{state.os.unshift({id:id(),cliente:q.cliente,orcamento:String(q.id),etapa:"Triagem / Orçamento",data:new Date().toLocaleDateString("pt-BR"),obs:"Criada a partir do orçamento "+q.id});persist();showScreen("os")})}
+function advanceOS(oid){const o=state.os.find(x=>x.id===oid);if(!o)return;const stages=["Triagem / Orçamento","Aguardando aprovação","Funilaria / Spotter Cyborg","Preparação","Pintura","Polimento","Pronto para entrega","Entregue / Encerrada"];const next=stages[Math.min(stages.indexOf(o.etapa)+1,stages.length-1)];setPending(`Avançar ${o.cliente} de "${o.etapa}" para "${next}"?`,()=>{o.etapa=next;persist()})}
+$("saveClient").onclick=()=>{const nome=$("clNome").value.trim();if(!nome)return alert("Informe o nome.");state.contatos.unshift({id:id(),tipo:$("clTipo").value,nome,tel:$("clTel").value.trim(),info:$("clInfo").value.trim()});["clNome","clTel","clInfo"].forEach(k=>$(k).value="");persist()};
+function quoteCalc(){const p=Number($("orPecasValor").value||0),s=Number($("orServicoValor").value||0);$("quoteTotal").textContent="Total calculado: "+money(p+s)}
+$("orPecasValor").oninput=quoteCalc;$("orServicoValor").oninput=quoteCalc;
+$("saveQuote").onclick=()=>{const cliente=$("orCliente").value.trim();if(!cliente)return alert("Informe o cliente e o veículo.");const pv=Number($("orPecasValor").value||0),sv=Number($("orServicoValor").value||0);const q={id:id(),cliente,pecasValor:pv,servicoValor:sv,total:pv+sv,pecasDesc:$("orPecas").value.trim(),servicosDesc:$("orServicos").value.trim(),obs:$("orObs").value.trim(),status:"Aguardando aprovação",data:new Date().toLocaleDateString("pt-BR")};state.orcamentos.unshift(q);["orCliente","orPecasValor","orServicoValor","orPecas","orServicos","orObs"].forEach(k=>$(k).value="");quoteCalc();persist()};
+$("saveOS").onclick=()=>{const cliente=$("osCliente").value.trim();if(!cliente)return alert("Informe o cliente e veículo.");state.os.unshift({id:id(),cliente,orcamento:$("osOrc").value.trim(),etapa:$("osEtapa").value,data:new Date().toLocaleDateString("pt-BR"),obs:$("osObs").value.trim()});["osCliente","osOrc","osObs"].forEach(k=>$(k).value="");persist()};
+$("saveCash").onclick=()=>{const descricao=$("cxDesc").value.trim(),valor=Number($("cxValor").value);if(!descricao||!Number.isFinite(valor)||valor<=0)return alert("Informe uma descrição e um valor maior que zero.");const entry={id:id(),tipo:$("cxTipo").value,descricao,valor,data:$("cxData").value||new Date().toISOString().slice(0,10),quem:$("cxQuem").value,custodia:$("cxCustodia").value};setPending(`Registrar ${entry.tipo} de ${money(valor)}: ${descricao}. Responsável: ${entry.quem}. Custódia: ${entry.custodia}.`,()=>{state.caixa.unshift(entry);$("cxDesc").value="";$("cxValor").value="";persist()})};
+$("cxData").value=new Date().toISOString().slice(0,10);
+$("cashReport").onclick=async()=>{const c=cashTotals();const lines=state.caixa.map(x=>`${x.data} | ${x.tipo} | ${x.descricao} | ${x.quem} | ${x.custodia} | ${money(x.valor)}`).join("\n");const report=`NEUMANN — RELATÓRIO DE CAIXA\nEntradas: ${money(c.ent)}\nSaídas: ${money(c.sai)}\nSaldo: ${money(c.saldo)}\n\nLANÇAMENTOS\n${lines}`;await navigator.clipboard?.writeText(report);alert("Relatório preparado. Se a cópia não funcionar, verifique a permissão do navegador.")};
+$("makeReply").onclick=async()=>{const msg=$("atMsg").value.trim();if(!msg)return alert("Cole a mensagem do cliente.");const prompt=`Prepare triagem para a Neumann Renovadora de Veículos com base na mensagem abaixo. Gere uma resposta cordial para WhatsApp e um resumo interno. Não estime preço nem prazo; solicite modelo/ano e fotos quando necessário. Não diga que a mensagem foi enviada. Mensagem: ${msg}\nContexto: ${$("atContext").value}`;lastReply=await askAI(prompt,"Não consegui acessar o servidor GPT. Resposta-base: Olá! Tudo bem? Sou Augusto, assistente virtual da Neumann Renovadora de Veículos. Para iniciar a avaliação, informe o modelo e ano do veículo e, se possível, envie fotos nítidas da área afetada. O orçamento depende de avaliação técnica.");$("atReply").style.display="block";$("atReply").textContent=lastReply};
+$("copyReply").onclick=async()=>{if(!lastReply)return alert("Gere uma resposta primeiro.");await navigator.clipboard?.writeText(lastReply);alert("Resposta copiada, se a permissão do navegador permitir.")};
+$("saveAt").onclick=()=>{const mensagem=$("atMsg").value.trim();if(!mensagem||!lastReply)return alert("Gere uma resposta antes de salvar.");state.atendimentos.unshift({id:id(),data:new Date().toLocaleString("pt-BR"),mensagem,resposta:lastReply});persist();alert("Atendimento salvo no navegador.")};
+function addBubble(who,txt){const d=document.createElement("div");d.className="bubble "+who;d.textContent=txt;$("chatlog").appendChild(d);$("chatlog").scrollTop=$("chatlog").scrollHeight}
+async function sendChat(text){if(!text.trim())return;addBubble("user",text);$("chatInput").value="";addBubble("ai","Augusto está analisando...");const placeholder=$("chatlog").lastChild;const answer=await askAI(text,"Ainda não há conexão funcional com o GPT. Configure a URL do Render e implemente POST /api/assistant no servidor. Posso registrar clientes, orçamentos, OS e caixa pelos formulários do aplicativo.");placeholder.textContent=answer}
+$("chatSend").onclick=()=>sendChat($("chatInput").value);$("quickSend").onclick=()=>{const t=$("quickCommand").value;showScreen("cerebro");$("quickCommand").value="";sendChat(t)};
+async function askAI(message,fallback){const base=(config.apiBase||"").replace(/\/+$/,"");if(!base)return fallback;try{const res=await fetch(base+"/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,context:{application:"Augusto Neumann AI",version:"5.0",stateSummary:{clientes:state.contatos.length,orcamentos:state.orcamentos.length,os:state.os.length,caixa:state.caixa.length}}})});if(!res.ok)throw new Error("HTTP "+res.status);const data=await res.json();return data.reply||data.message||fallback}catch(e){return fallback+"\n\nDetalhe da conexão: "+e.message}}
+function voice(target){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("Reconhecimento de voz não disponível neste navegador. Use o microfone do teclado.");const r=new SR();r.lang="pt-BR";r.interimResults=false;r.onresult=e=>{const t=e.results[0][0].transcript;if(target==="chat"){ $("chatInput").value=t;sendChat(t)}else{$("quickCommand").value=t;showScreen("cerebro");sendChat(t)}};r.onerror=()=>alert("Não foi possível reconhecer a fala. Verifique a permissão do microfone.");r.start()}
+$("chatMic").onclick=()=>voice("chat");$("quickMic").onclick=()=>voice("quick");
+$("saveConfig").onclick=()=>{config.apiBase=$("apiBase").value.trim().replace(/\/+$/,"");localStorage.setItem(CONFIG_KEY,JSON.stringify(config));updateStatus();$("apiMessage").textContent="Configuração salva neste navegador."};
+async function testApi(){const base=(config.apiBase||"").replace(/\/+$/,"");if(!base)return $("apiMessage").textContent="Informe primeiro a URL base do servidor.";try{const r=await fetch(base+"/api/health");const d=await r.json();$("apiMessage").textContent="Resposta do servidor: "+JSON.stringify(d);$("connectionStatus").textContent="● Servidor respondeu"}catch(e){$("apiMessage").textContent="Falha no teste: "+e.message;$("connectionStatus").textContent="● Sem conexão"}}
+$("testApi").onclick=testApi;
+function updateStatus(){$("apiBase").value=config.apiBase||"";$("connectionStatus").textContent=config.apiBase?"● API configurada":"● Modo local"}
+$("exportBackup").onclick=()=>{const blob=new Blob([JSON.stringify({version:5,exportedAt:new Date().toISOString(),state},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-augusto-neumann-v5.json";a.click();URL.revokeObjectURL(a.href)};
+$("importTrigger").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());const incoming=obj.state||obj;if(!incoming||!Array.isArray(incoming.contatos)||!Array.isArray(incoming.caixa))throw new Error("Formato de backup inválido");setPending("Restaurar o backup? Os dados atuais do navegador serão substituídos.",()=>{state={...emptyState(),...incoming};persist();alert("Backup restaurado.")})}catch(err){alert("Não foi possível restaurar: "+err.message)}e.target.value=""};
+updateStatus();render();quoteCalc();
+</script>
+</body>
+</html>
