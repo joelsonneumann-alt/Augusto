@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Augusto Neumann — gestão automotiva local.">
+<title>Augusto Neumann | Gestão Automotiva</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101f32;--panel2:#152941;--text:#f4f7fb;--muted:#a8b7ca;--blue:#3688ff;--orange:#ff8b32;--border:#29415d;--green:#32c58a;--red:#ff6b6b;--shadow:0 12px 32px #0003}
+*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#06101d,#0b1b2e 55%,#081321);color:var(--text);font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,calc((100% - 1120px)/2));background:#050c15;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}.marca{display:flex;align-items:center;gap:11px}.marca strong{letter-spacing:1px;font-size:14px}.marca small{display:block;color:var(--muted);font-size:12px}.simbolo{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#1550a8);font-weight:900}.status{font-size:12px;color:var(--green)}.container{max-width:1120px;margin:auto;padding:22px 16px}.boas-vindas{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(110deg,#142b46,#102037);box-shadow:var(--shadow)}.eyebrow{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:2px;margin:0 0 8px}.boas-vindas h1{font-size:clamp(25px,5vw,38px);margin:0 0 8px}.boas-vindas p:not(.eyebrow){color:var(--muted);margin:0}.data{color:#d9e8ff;text-align:right;font-size:13px;min-width:120px}.resumo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.numero{background:var(--panel);border:1px solid var(--border);padding:16px;border-radius:14px}.numero span{display:block;color:var(--muted);font-size:12px}.numero strong{font-size:27px}.abas{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:thin}.aba{white-space:nowrap;border:1px solid var(--border);border-radius:999px;padding:9px 15px;background:var(--panel);color:var(--muted)}.aba.ativa{background:var(--blue);border-color:var(--blue);color:white}.painel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;min-height:260px;box-shadow:var(--shadow)}.cabecalho{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.cabecalho h2{margin:0;font-size:22px}.acao,.primario{background:var(--orange);border:0;color:#17100a;font-weight:800;border-radius:10px;padding:10px 14px}.secundario{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:9px 12px}.perigo{color:#ffdede;border-color:#8d3b46}.formulario{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0;padding:16px;background:var(--panel2);border-radius:12px;border:1px solid var(--border)}.campo{display:flex;flex-direction:column;gap:6px;min-width:0}.campo label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;min-width:0;padding:11px;border:1px solid var(--border);border-radius:9px;background:#091626;color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px #3688ff33}textarea{min-height:82px;resize:vertical}.largura{grid-column:1/-1}.lista{display:grid;gap:9px;margin-top:16px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:var(--panel2);border:1px solid var(--border);border-radius:11px;min-width:0}.item-info{min-width:0;overflow-wrap:anywhere}.item strong{display:block}.item small{display:block;color:var(--muted);margin-top:3px}.acoes{display:flex;gap:7px;flex-wrap:wrap}.vazio{padding:30px;text-align:center;color:var(--muted)}.aviso{color:var(--muted);font-size:13px;line-height:1.55}.linha{height:1px;background:var(--border);margin:18px 0}.busca{max-width:420px;margin-top:14px}.grid-inicio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.atalho{padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--panel2)}.atalho h3{margin:0 0 6px}.atalho p{margin:0;color:var(--muted);font-size:13px}.mensagem{padding:11px 13px;border-radius:10px;margin:12px 0;font-size:13px;background:#163a32;color:#c7ffeb;border:1px solid #276e5b}.mensagem.erro{background:#3b2026;color:#ffd8dc;border-color:#80404a}.mensagem:empty{display:none}.rodape{text-align:center;color:#71849b;font-size:11px;padding:22px}.acoes-topo{display:flex;gap:8px;flex-wrap:wrap}button:disabled{opacity:.55;cursor:not-allowed}.nota{padding:12px;background:#0b1929;border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:700px){.container{padding:15px 11px}.boas-vindas{padding:18px;align-items:flex-start}.resumo{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.numero{padding:13px}.numero strong{font-size:24px}.formulario{grid-template-columns:1fr;padding:12px}.largura{grid-column:auto}.painel{padding:14px}.item{align-items:flex-start;flex-direction:column}.data{font-size:11px;min-width:95px}.grid-inicio{grid-template-columns:1fr}.topo{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="marca"><span class="simbolo">AN</span><div><strong>AUGUSTO NEUMANN</strong><small>Gestão automotiva</small></div></div><span class="status" id="status" role="status">Iniciando banco...</span></header>
+<main class="container">
+<section class="boas-vindas"><div><p class="eyebrow">CENTRAL DE COMANDO</p><h1>Seu negócio, organizado.</h1><p>Cadastre clientes, veículos, serviços e orçamentos em um só lugar.</p></div><div class="data" id="dataHoje"></div></section>
+<section class="resumo" id="resumo" aria-label="Resumo de cadastros"></section>
+<nav class="abas" aria-label="Módulos">
+<button class="aba ativa" data-tela="inicio">Visão geral</button><button class="aba" data-tela="clientes">Clientes</button><button class="aba" data-tela="veiculos">Veículos</button><button class="aba" data-tela="servicos">Serviços</button><button class="aba" data-tela="orcamentos">Orçamentos</button><button class="aba" data-tela="backup">Backup</button>
+</nav>
+<section id="conteudo" class="painel" aria-live="polite"><p class="aviso">Preparando o Augusto Neumann...</p></section>
+<footer class="rodape">Augusto Neumann · Dados armazenados localmente neste navegador</footer>
+</main>
+<script>
+/* ==========================================================
+   AUGUSTO NEUMANN — APLICATIVO INTEGRADO EM ARQUIVO ÚNICO
+   Banco existente preservado: AugustoNeumannDB (versão 1)
+   Sem bibliotecas, scripts, estilos ou caminhos externos.
+========================================================== */
+(() => {
+  'use strict';
+
+  const DB_NAME = 'AugustoNeumannDB';
+  const DB_VERSION = 1;
+  const TABELAS = ['clientes', 'veiculos', 'servicos', 'orcamentos'];
+  const CONFIG = {
+    clientes: {titulo:'Clientes', campos:[
+      ['nome','Nome completo','text',true],['telefone','Telefone','tel'],['email','E-mail','email'],['documento','CPF/CNPJ','text'],['observacoes','Observações','textarea']
+    ], resumo:r => `${r.nome || 'Cliente'} · ${r.telefone || 'Sem telefone'}`},
+    veiculos: {titulo:'Veículos', campos:[
+      ['cliente','Cliente / proprietário','text',true],['marca','Marca','text'],['modelo','Modelo','text',true],['ano','Ano','number'],['placa','Placa','text',true],['cor','Cor','text'],['observacoes','Observações','textarea']
+    ], resumo:r => [r.placa,r.marca,r.modelo,r.ano].filter(Boolean).join(' · ')},
+    servicos: {titulo:'Serviços', campos:[
+      ['cliente','Cliente','text',true],['veiculo','Veículo / placa','text'],['descricao','Descrição do serviço','textarea',true],['status','Situação','select',false,['Aguardando','Em andamento','Concluído','Entregue']],['valor','Valor (R$)','number']
+    ], resumo:r => `${r.descricao || 'Serviço'} · ${r.status || 'Aguardando'} · ${moeda(r.valor)}`},
+    orcamentos: {titulo:'Orçamentos', campos:[
+      ['cliente','Cliente','text',true],['veiculo','Veículo / placa','text'],['descricao','Descrição','textarea',true],['valor','Valor total (R$)','number',true],['status','Situação','select',false,['Em análise','Aprovado','Recusado','Convertido em serviço']],['validade','Validade','date']
+    ], resumo:r => `${r.descricao || 'Orçamento'} · ${moeda(r.valor)} · ${r.status || 'Em análise'}`}
+  };
+
+  const $ = s => document.querySelector(s);
+  let db = null;
+  let opening = null;
+  let tela = 'inicio';
+  let buscaAtual = '';
+
+  function moeda(v) {
+    const n = Number(v || 0);
+    return Number.isFinite(n) ? n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}) : 'R$ 0,00';
+  }
+  function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function validarTabela(tabela) {
+    if (!TABELAS.includes(tabela)) throw new Error(`Tabela inválida: ${tabela}`);
+  }
+  function abrirBanco() {
+    if (db) return Promise.resolve(db);
+    if (opening) return opening;
+    opening = new Promise((resolve,reject) => {
+      if (!window.indexedDB) { reject(new Error('Este navegador não oferece suporte ao banco local.')); return; }
+      let req;
+      try { req = window.indexedDB.open(DB_NAME,DB_VERSION); }
+      catch (e) { reject(e); return; }
+      req.onupgradeneeded = () => {
+        const banco = req.result;
+        TABELAS.forEach(nome => {
+          let store;
+          if (!banco.objectStoreNames.contains(nome)) store = banco.createObjectStore(nome,{keyPath:'id',autoIncrement:true});
+          else store = req.transaction.objectStore(nome);
+          if (!store.indexNames.contains('data')) store.createIndex('data','data',{unique:false});
+        });
+      };
+      req.onblocked = () => console.warn('A abertura do banco está aguardando outra aba ser fechada.');
+      req.onerror = () => reject(req.error || new Error('Não foi possível abrir o banco local.'));
+      req.onsuccess = () => {
+        db = req.result;
+        db.onversionchange = () => { db.close(); db = null; };
+        db.onclose = () => { db = null; };
+        const ausentes = TABELAS.filter(t => !db.objectStoreNames.contains(t));
+        if (ausentes.length) { db.close(); db = null; reject(new Error('O banco existente não contém: '+ausentes.join(', '))); return; }
+        resolve(db);
+      };
+    }).finally(() => { opening = null; });
+    return opening;
+  }
+  async function garantirBanco() {
+    if (!db) await abrirBanco();
+    if (!db) throw new Error('Banco local indisponível.');
+    return db;
+  }
+  async function listar(tabela) {
+    validarTabela(tabela);
+    const banco = await garantirBanco();
+    return new Promise((resolve,reject) => {
+      let resultado = [];
+      let tx;
+      try { tx = banco.transaction(tabela,'readonly'); }
+      catch (e) { reject(e); return; }
+      const req = tx.objectStore(tabela).getAll();
+      req.onsuccess = () => { resultado = req.result || []; };
+      tx.oncomplete = () => resolve(resultado);
+      tx.onerror = () => reject(tx.error || new Error('Falha ao consultar '+tabela+'.'));
+      tx.onabort = () => reject(tx.error || new Error('Consulta cancelada.'));
+    });
+  }
+  async function salvar(tabela, registro) {
+    validarTabela(tabela);
+    if (!registro || typeof registro !== 'object' || Array.isArray(registro)) throw new Error('Registro inválido.');
+    const banco = await garantirBanco();
+    return new Promise((resolve,reject) => {
+      let tx;
+      try { tx = banco.transaction(tabela,'readwrite'); }
+      catch (e) { reject(e); return; }
+      const dados = {...registro, atualizadoEm:new Date().toISOString()};
+      const req = tx.objectStore(tabela).put(dados);
+      let id;
+      req.onsuccess = () => { id = req.result; };
+      tx.oncomplete = () => resolve(id);
+      tx.onerror = () => reject(tx.error || new Error('Falha ao salvar o registro.'));
+      tx.onabort = () => reject(tx.error || new Error('Gravação cancelada.'));
+    });
+  }
+  async function excluir(tabela,id) {
+    validarTabela(tabela);
+    const numero = Number(id);
+    if (!Number.isSafeInteger(numero) || numero <= 0) throw new Error('Identificador inválido.');
+    const banco = await garantirBanco();
+    return new Promise((resolve,reject) => {
+      let tx;
+      try { tx = banco.transaction(tabela,'readwrite'); }
+      catch (e) { reject(e); return; }
+      tx.objectStore(tabela).delete(numero);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error || new Error('Falha ao excluir o registro.'));
+      tx.onabort = () => reject(tx.error || new Error('Exclusão cancelada.'));
+    });
+  }
+  async function exportar() {
+    const banco = await garantirBanco();
+    return new Promise((resolve,reject) => {
+      const dados = {};
+      let tx;
+      try { tx = banco.transaction(TABELAS,'readonly'); }
+      catch (e) { reject(e); return; }
+      TABELAS.forEach(t => {
+        const req = tx.objectStore(t).getAll();
+        req.onsuccess = () => { dados[t] = req.result || []; };
+      });
+      tx.oncomplete = () => resolve({sistema:'Augusto Neumann',versao:1,exportadoEm:new Date().toISOString(),dados});
+      tx.onerror = () => reject(tx.error || new Error('Falha ao exportar os dados.'));
+      tx.onabort = () => reject(tx.error || new Error('Exportação cancelada.'));
+    });
+  }
+  function normalizarBackup(backup) {
+    if (!backup || typeof backup !== 'object' || Array.isArray(backup)) throw new Error('Arquivo de backup inválido.');
+    // Formato atual: {sistema, versao, dados}; formato alternativo antigo: {aplicativo, colecoes}.
+    const dados = backup.dados || backup.colecoes;
+    const sistemaOk = backup.sistema === 'Augusto Neumann' || backup.aplicativo === 'AUGUSTO NEUMANN';
+    if (!sistemaOk || !dados || typeof dados !== 'object' || Array.isArray(dados)) throw new Error('O arquivo não é um backup reconhecido do Augusto Neumann.');
+    const normalizado = {};
+    for (const t of TABELAS) {
+      if (!Array.isArray(dados[t])) throw new Error(`Backup incompleto ou inválido: tabela ${t}.`);
+      normalizado[t] = dados[t].map((item,i) => {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error(`Registro ${i+1} inválido em ${t}.`);
+        if (item.id !== undefined && (!Number.isSafeInteger(item.id) || item.id <= 0)) throw new Error(`Identificador inválido em ${t}.`);
+        return {...item};
+      });
+      const ids = normalizado[t].filter(x => x.id !== undefined).map(x => x.id);
+      if (new Set(ids).size !== ids.length) throw new Error(`Há identificadores repetidos em ${t}.`);
+    }
+    return normalizado;
+  }
+  async function importar(backup) {
+    const dados = normalizarBackup(backup); // valida tudo antes de tocar no banco
+    const banco = await garantirBanco();
+    return new Promise((resolve,reject) => {
+      let tx;
+      try { tx = banco.transaction(TABELAS,'readwrite'); }
+      catch (e) { reject(e); return; }
+      TABELAS.forEach(t => {
+        const store = tx.objectStore(t);
+        store.clear();
+        dados[t].forEach(item => store.put(item));
+      });
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error || new Error('Falha ao restaurar o backup.'));
+      tx.onabort = () => reject(tx.error || new Error('Restauração cancelada; os dados anteriores foram preservados pela transação.'));
+    });
+  }
+
+  const AugustoDB = {iniciar:abrirBanco,listar,salvar,excluir,exportar,importar};
+  window.AugustoDB = AugustoDB;
+
+  function mostrarMensagem(texto,erro=false) {
+    const el = $('#mensagem');
+    if (!el) return;
+    el.textContent = texto;
+    el.className = erro ? 'mensagem erro' : 'mensagem';
+  }
+  async function atualizarResumo() {
+    const contagens = await Promise.all(TABELAS.map(async t => (await listar(t)).length));
+    $('#resumo').innerHTML = ['Clientes','Veículos','Serviços','Orçamentos'].map((nome,i)=>`<div class="numero"><span>${nome}</span><strong>${contagens[i]}</strong></div>`).join('');
+    return contagens;
+  }
+  function atualizarAbas() {
+    document.querySelectorAll('.aba').forEach(b => b.classList.toggle('ativa',b.dataset.tela===tela));
+  }
+  async function renderInicio() {
+    const contagens = await atualizarResumo();
+    $('#conteudo').innerHTML = `<div class="cabecalho"><h2>Visão geral</h2><span class="status">Sistema local ativo</span></div>
+      <p>Bem-vindo ao painel do Augusto Neumann. Escolha um módulo acima para começar seus cadastros.</p>
+      <div class="linha"></div><h3>Atividade cadastrada</h3>
+      <p class="aviso">Você tem ${contagens[0]} cliente(s), ${contagens[1]} veículo(s), ${contagens[2]} serviço(s) e ${contagens[3]} orçamento(s).</p>
+      <div class="grid-inicio"><div class="atalho"><h3>Organização</h3><p>Cadastre clientes e associe veículos, serviços e orçamentos usando os dados de identificação.</p></div><div class="atalho"><h3>Proteção dos dados</h3><p>Exporte backups regularmente e mantenha uma cópia fora do aparelho.</p></div></div>
+      <div id="mensagem" class="mensagem"></div>`;
+  }
+  function campoHTML(c,registro={}) {
+    const [id,label,tipo,obrigatorio,opcoes] = c;
+    const valor = registro[id] ?? '';
+    const req = obrigatorio ? 'required' : '';
+    const nome = `f_${id}`;
+    let el;
+    if (tipo === 'textarea') el = `<textarea id="${nome}" name="${id}" ${req}>${esc(valor)}</textarea>`;
+    else if (tipo === 'select') el = `<select id="${nome}" name="${id}" ${req}>${(opcoes||[]).map(o=>`<option value="${esc(o)}" ${valor===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+    else el = `<input id="${nome}" name="${id}" type="${tipo}" value="${esc(valor)}" ${req} ${tipo==='number'?`step="${id==='valor'?'0.01':'1'}" min="0"`:''} ${tipo==='email'?'autocomplete="email"':''}>`;
+    return `<div class="campo ${tipo==='textarea'?'largura':''}"><label for="${nome}">${label}${obrigatorio?' *':''}</label>${el}</div>`;
+  }
+  async function renderTabela() {
+    const cfg = CONFIG[tela];
+    const registros = await listar(tela);
+    const termo = buscaAtual.trim().toLocaleLowerCase('pt-BR');
+    const montarLista = itens => itens.length ? [...itens].sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0)).map(r=>`<article class="item"><div class="item-info"><strong>${esc(r.nome || r.placa || r.cliente || cfg.titulo)}</strong><small>${esc(cfg.resumo(r))}</small><small>Cadastro #${esc(r.id)}</small></div><div class="acoes"><button class="secundario" data-editar="${esc(r.id)}">Editar</button><button class="secundario perigo" data-excluir="${esc(r.id)}">Excluir</button></div></article>`).join('') : '<div class="vazio">Nenhum registro encontrado.</div>';
+    const filtrados = registros.filter(r => !termo || Object.values(r).some(v => String(v ?? '').toLocaleLowerCase('pt-BR').includes(termo)));
+    $('#conteudo').innerHTML = `<div class="cabecalho"><h2>${cfg.titulo}</h2><button class="acao" id="novo">+ Novo cadastro</button></div>
+      <input class="busca" id="busca" type="search" placeholder="Pesquisar ${cfg.titulo.toLocaleLowerCase('pt-BR')}..." value="${esc(buscaAtual)}" aria-label="Pesquisar ${cfg.titulo}">
+      <div id="areaForm"></div><div class="lista" id="listaRegistros">${montarLista(filtrados)}</div><div id="mensagem" class="mensagem"></div>`;
+    $('#novo').addEventListener('click',()=>mostrarForm({}));
+    $('#busca').addEventListener('input',e=>{
+      buscaAtual=e.target.value;
+      const q=buscaAtual.trim().toLocaleLowerCase('pt-BR');
+      const encontrados=registros.filter(r=>!q || Object.values(r).some(v=>String(v ?? '').toLocaleLowerCase('pt-BR').includes(q)));
+      $('#listaRegistros').innerHTML=montarLista(encontrados);
+    });
+    $('#listaRegistros').addEventListener('click',async e=>{
+      const editar = e.target.closest('[data-editar]');
+      const excluirBtn = e.target.closest('[data-excluir]');
+      try {
+        if (editar) { const atual=(await listar(tela)).find(x=>x.id===Number(editar.dataset.editar)); if (atual) mostrarForm(atual); }
+        if (excluirBtn && window.confirm('Deseja excluir este registro? Esta ação não poderá ser desfeita.')) {
+          await excluir(tela,excluirBtn.dataset.excluir);
+          await render();
+          mostrarMensagem('Registro excluído.');
+        }
+      } catch(err) { tratarErro(err); }
+    });
+  }
+  function mostrarForm(registro={}) {
+    const cfg = CONFIG[tela];
+    const area = $('#areaForm');
+    if (!area) return;
+    area.innerHTML = `<form class="formulario" id="formRegistro">${cfg.campos.map(c=>campoHTML(c,registro)).join('')}<div class="acoes largura"><button class="primario" type="submit">Salvar cadastro</button><button class="secundario" type="button" id="cancelar">Cancelar</button></div></form>`;
+    $('#cancelar').addEventListener('click',()=>{area.innerHTML='';});
+    $('#formRegistro').addEventListener('submit',async e=>{
+      e.preventDefault();
+      const form=e.currentTarget;
+      if (!form.reportValidity()) return;
+      const obj = {...(registro.id ? {id:registro.id} : {}),data:registro.data || new Date().toISOString()};
+      for (const c of cfg.campos) {
+        const [id,,tipo] = c;
+        const campo = form.elements.namedItem(id);
+        let valor = campo.value.trim();
+        if (tipo === 'number') {
+          if (valor === '') valor = '';
+          else { valor = Number(valor); if (!Number.isFinite(valor) || valor < 0) { campo.setCustomValidity('Informe um número válido e não negativo.'); campo.reportValidity(); campo.setCustomValidity(''); return; } }
+        }
+        obj[id] = valor;
+      }
+      try {
+        const id = await salvar(tela,obj);
+        await render();
+        mostrarMensagem(registro.id ? 'Cadastro atualizado com sucesso.' : `Cadastro salvo com sucesso. Número: ${id}.`);
+      } catch(err) { mostrarMensagem(err.message || 'Não foi possível salvar.',true); }
+    });
+  }
+  function renderBackup() {
+    $('#conteudo').innerHTML = `<div class="cabecalho"><h2>Backup e segurança</h2></div>
+      <p>Exporte todos os clientes, veículos, serviços e orçamentos em um arquivo JSON. Guarde uma cópia em local seguro, de preferência fora do aparelho.</p>
+      <div class="acoes-topo"><button class="primario" id="baixar">Exportar backup</button><label class="secundario" for="arquivo" style="cursor:pointer">Restaurar backup</label><input id="arquivo" type="file" accept=".json,application/json" hidden></div>
+      <div class="linha"></div><div class="nota"><strong>Atenção:</strong> restaurar substitui os cadastros atuais pelos registros do arquivo selecionado. Antes de restaurar, exporte um backup atual. A validação é feita antes da alteração e a gravação ocorre em uma única transação.</div>
+      <div id="mensagem" class="mensagem"></div>`;
+    $('#baixar').addEventListener('click',async()=>{
+      try {
+        const pacote=await exportar();
+        const blob=new Blob([JSON.stringify(pacote,null,2)],{type:'application/json;charset=utf-8'});
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        const data=new Date().toISOString().replace(/[:.]/g,'-');
+        a.href=url; a.download=`AUGUSTO_NEUMANN_BACKUP_${data}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),3000);
+        mostrarMensagem('Backup exportado. Confira a pasta de downloads do navegador.');
+      } catch(err) { mostrarMensagem(err.message || 'Falha ao exportar backup.',true); }
+    });
+    $('#arquivo').addEventListener('change',async e=>{
+      const arquivo=e.target.files && e.target.files[0];
+      if (!arquivo) return;
+      try {
+        if (arquivo.size > 25*1024*1024) throw new Error('O arquivo excede o limite de 25 MB.');
+        const texto=await arquivo.text();
+        let pacote;
+        try { pacote=JSON.parse(texto); } catch { throw new Error('O arquivo não contém JSON válido.'); }
+        // Validar antes de pedir confirmação para evitar substituição por arquivo incompatível.
+        const dados=normalizarBackup(pacote);
+        const total=TABELAS.reduce((n,t)=>n+dados[t].length,0);
+        if (!window.confirm(`O backup contém ${total} registro(s). A restauração substituirá os dados atuais. Você já fez uma cópia de segurança e deseja continuar?`)) return;
+        await importar(pacote);
+        await render();
+        mostrarMensagem(`Restauração concluída: ${total} registro(s) importado(s).`);
+      } catch(err) { mostrarMensagem(err.message || 'Não foi possível restaurar o backup.',true); }
+      finally { e.target.value=''; }
+    });
+  }
+  async function render() {
+    atualizarAbas();
+    if (tela === 'inicio') await renderInicio();
+    else if (tela === 'backup') { await atualizarResumo(); renderBackup(); }
+    else { await atualizarResumo(); await renderTabela(); }
+  }
+  function tratarErro(err) {
+    console.error('Augusto Neumann:',err);
+    const status=$('#status');
+    if (status) status.textContent='Atenção: operação não concluída';
+    mostrarMensagem(err?.message || 'Ocorreu um erro inesperado.',true);
+  }
+  document.querySelectorAll('.aba').forEach(botao=>botao.addEventListener('click',async()=>{
+    tela=botao.dataset.tela; buscaAtual='';
+    try { await render(); } catch(err) { tratarErro(err); }
+  }));
+  $('#dataHoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+
+  abrirBanco().then(async()=>{
+    $('#status').textContent='Banco conectado';
+    await render();
+  }).catch(err=>{
+    console.error(err);
+    $('#status').textContent='Falha no banco';
+    $('#conteudo').innerHTML=`<div class="mensagem erro">Não foi possível iniciar o banco local: ${esc(err.message)}. Não apague os dados do navegador. Confira se o navegador permite armazenamento local para este arquivo.</div>`;
+  });
+})();
+</script>
+</body>
+</html>
